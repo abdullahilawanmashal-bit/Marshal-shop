@@ -553,5 +553,318 @@ loadProducts();
 loadSettings();
 updateCart();
 </script>
+// =====================================
+// ADD NEW PRODUCT
+// =====================================
+
+window.addProduct = async () => {
+  if (!currentUser || currentUser.uid !== ADMIN_UID) {
+    alert("Admin login required.");
+    return;
+  }
+
+  const name = $("productName").value.trim();
+  const price = Number($("productPrice").value);
+  const category = $("productCategory").value;
+  const file = $("productImage").files[0];
+
+  if (!name || !price || price <= 0 || !file) {
+    alert("Enter product name, price and choose an image.");
+    return;
+  }
+
+  $("productStatus").textContent = "Uploading product...";
+
+  try {
+    const image = await uploadImage(file);
+
+    await addDoc(collection(db, "products"), {
+      name,
+      price,
+      category,
+      image,
+      createdAt: serverTimestamp()
+    });
+
+    $("productStatus").textContent = "Product added successfully!";
+    $("productName").value = "";
+    $("productPrice").value = "";
+    $("productImage").value = "";
+
+    await loadProducts();
+  } catch (error) {
+    $("productStatus").textContent = error.message;
+  }
+};
+
+// =====================================
+// SAVE SHOP ANNOUNCEMENT
+// =====================================
+
+window.saveNotice = async () => {
+  if (!currentUser || currentUser.uid !== ADMIN_UID) return;
+
+  try {
+    const text = $("adminNotice").value.trim();
+
+    await setDoc(doc(db, "shopSettings", "notice"), {
+      text,
+      updatedAt: serverTimestamp()
+    });
+
+    $("noticeText").textContent = text;
+    alert("Announcement saved.");
+  } catch (error) {
+    alert(error.message);
+  }
+};
+
+// =====================================
+// SAVE DISCOUNT
+// =====================================
+
+window.saveDiscount = async () => {
+  if (!currentUser || currentUser.uid !== ADMIN_UID) return;
+
+  const title = $("adminDiscountTitle").value.trim();
+  const text = $("adminDiscountText").value.trim();
+  const percent = Number($("adminDiscountPercent").value);
+
+  if (percent < 0 || percent > 100) {
+    alert("Discount must be between 0 and 100.");
+    return;
+  }
+
+  try {
+    await setDoc(doc(db, "shopSettings", "discount"), {
+      title,
+      text,
+      percent,
+      updatedAt: serverTimestamp()
+    });
+
+    $("discountTitle").textContent = title;
+    $("discountText").textContent = text;
+    $("discountPercent").textContent = percent ? percent + "% OFF" : "";
+
+    alert("Discount saved.");
+  } catch (error) {
+    alert(error.message);
+  }
+};
+
+// =====================================
+// SAVE GIFT CORNER
+// =====================================
+
+window.saveGift = async () => {
+  if (!currentUser || currentUser.uid !== ADMIN_UID) return;
+
+  try {
+    const title = $("adminGiftTitle").value.trim();
+    const text = $("adminGiftText").value.trim();
+
+    await setDoc(doc(db, "shopSettings", "gift"), {
+      title,
+      text,
+      updatedAt: serverTimestamp()
+    });
+
+    $("giftTitle").textContent = title;
+    $("giftText").textContent = text;
+
+    alert("Gift message saved.");
+  } catch (error) {
+    alert(error.message);
+  }
+};
+
+// =====================================
+// CUSTOMER LIVE CHAT
+// =====================================
+
+window.sendChat = async () => {
+  const name = $("chatName").value.trim();
+  const message = $("chatMessage").value.trim();
+  const file = $("chatImage").files[0];
+
+  if (!name || (!message && !file)) {
+    alert("Enter your name and a message or image.");
+    return;
+  }
+
+  $("chatStatus").textContent = "Sending message...";
+
+  try {
+    let image = "";
+
+    if (file) {
+      image = await uploadImage(file);
+    }
+
+    await addDoc(collection(db, "chats"), {
+      name,
+      message,
+      image,
+      sender: "customer",
+      createdAt: serverTimestamp()
+    });
+
+    $("chatMessage").value = "";
+    $("chatImage").value = "";
+    $("chatStatus").textContent = "Message sent successfully.";
+  } catch (error) {
+    $("chatStatus").textContent = error.message;
+  }
+};
+
+// =====================================
+// ADMIN CUSTOMER MESSAGES
+// =====================================
+
+window.loadAdminChats = async () => {
+  if (!currentUser || currentUser.uid !== ADMIN_UID) return;
+
+  try {
+    const snapshot = await getDocs(
+      query(collection(db, "chats"), orderBy("createdAt", "desc"))
+    );
+
+    $("adminChats").innerHTML = snapshot.docs.map(item => {
+      const chat = item.data();
+
+      return `
+        <div class="panel">
+          <b>${safeText(chat.name || "Customer")}</b>
+          <p>${safeText(chat.message || "")}</p>
+
+          ${chat.image
+            ? `<img src="${safeText(chat.image)}" style="max-width:160px;border-radius:10px">`
+            : ""}
+
+          ${chat.reply
+            ? `<p><b>Admin reply:</b> ${safeText(chat.reply)}</p>`
+            : ""}
+
+          <input data-reply="${safeText(item.id)}" placeholder="Write reply">
+
+          <button class="dark-button" data-send-reply="${safeText(item.id)}">
+            SEND REPLY
+          </button>
+        </div>
+      `;
+    }).join("") || "No customer messages yet.";
+
+  } catch (error) {
+    $("adminChats").textContent = error.message;
+  }
+};
+
+$("adminChats").addEventListener("click", async event => {
+  const button = event.target.closest("[data-send-reply]");
+  if (!button || !currentUser || currentUser.uid !== ADMIN_UID) return;
+
+  const id = button.dataset.sendReply;
+  const input = $("adminChats").querySelector(`[data-reply="${id}"]`);
+  const reply = input.value.trim();
+
+  if (!reply) return;
+
+  try {
+    await setDoc(doc(db, "chats", id), {
+      reply,
+      repliedAt: serverTimestamp()
+    }, { merge: true });
+
+    await loadAdminChats();
+  } catch (error) {
+    alert(error.message);
+  }
+});
+
+// =====================================
+// PUSH NOTIFICATIONS
+// =====================================
+
+window.enableNotifications = async () => {
+  $("notificationStatus").textContent =
+    "Checking notification support...";
+
+  try {
+    if (!("Notification" in window)) {
+      throw new Error("This browser does not support notifications.");
+    }
+
+    if (!("serviceWorker" in navigator)) {
+      throw new Error("Service workers are not supported.");
+    }
+
+    if (!window.isSecureContext) {
+      throw new Error("Open MARSHAL SHOP using HTTPS.");
+    }
+
+    const permission = await Notification.requestPermission();
+
+    if (permission !== "granted") {
+      throw new Error("Notification permission was not granted.");
+    }
+
+    $("notificationStatus").textContent =
+      "Permission granted. Firebase Messaging setup is still required.";
+
+  } catch (error) {
+    $("notificationStatus").textContent = error.message;
+  }
+};
+
+// =====================================
+// SEND PUSH FROM ADMIN
+// =====================================
+
+window.sendPush = async () => {
+  if (!currentUser || currentUser.uid !== ADMIN_UID) {
+    alert("Admin login required.");
+    return;
+  }
+
+  const title = $("pushTitle").value.trim();
+  const message = $("pushMessage").value.trim();
+
+  if (!title || !message) {
+    alert("Enter notification title and message.");
+    return;
+  }
+
+  $("pushStatus").textContent = "Sending...";
+
+  try {
+    const token = await currentUser.getIdToken();
+
+    const response = await fetch(
+      BACKEND + "/api/notifications/send",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({ title, message })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.message || "Notification failed.");
+    }
+
+    $("pushStatus").textContent = "Notification request sent.";
+  } catch (error) {
+    $("pushStatus").textContent = error.message;
+  }
+};
+
+</script>
 </body>
-</html>
+  </html>
+  
