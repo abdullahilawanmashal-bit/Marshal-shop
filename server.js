@@ -3,6 +3,7 @@ const express = require("express");
 const cors = require("cors");
 const admin = require("firebase-admin");
 const crypto = require("crypto");
+const path = require("path");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -23,7 +24,6 @@ admin.initializeApp({
 const db = admin.firestore();
 const messaging = admin.messaging();
 
-// ADMIN UID
 const MARSHAL_ADMIN_UID = "EcWOngttGJMFS0Bc8sTVbggV4BC3";
 
 // =====================================
@@ -34,16 +34,27 @@ app.use(cors());
 app.use(express.json({ limit: "1mb" }));
 
 // =====================================
-// HOME ROUTE
+// WEBSITE FILES
 // =====================================
 
 app.get("/", (req, res) => {
-  res.json({
-    success: true,
-    service: "MARSHAL SHOP API",
-    message: "Welcome to MARSHAL SHOP",
-    status: "Server is running"
-  });
+  res.sendFile(path.join(__dirname, "index.html"));
+});
+
+app.get("/manifest.json", (req, res) => {
+  res.sendFile(path.join(__dirname, "manifest.json"));
+});
+
+app.get("/firebase-messaging-sw.js", (req, res) => {
+  res.sendFile(path.join(__dirname, "firebase-messaging-sw.js"));
+});
+
+app.get("/icon-192.png", (req, res) => {
+  res.sendFile(path.join(__dirname, "icon-192.png"));
+});
+
+app.get("/icon-512.png", (req, res) => {
+  res.sendFile(path.join(__dirname, "icon-512.png"));
 });
 
 // =====================================
@@ -73,10 +84,7 @@ app.get("/api/products", async (req, res) => {
       ...doc.data()
     }));
 
-    res.json({
-      success: true,
-      products
-    });
+    res.json({ success: true, products });
 
   } catch (error) {
     console.error("Products error:", error);
@@ -89,31 +97,26 @@ app.get("/api/products", async (req, res) => {
 });
 
 // =====================================
-// REGISTER CUSTOMER NOTIFICATION TOKEN
+// REGISTER NOTIFICATION TOKEN
 // =====================================
 
 app.post("/api/notifications/register", async (req, res) => {
   try {
     const { token } = req.body;
 
-    if (
-      !token ||
-      typeof token !== "string" ||
-      token.length > 4096
-    ) {
+    if (!token || typeof token !== "string" || token.length > 4096) {
       return res.status(400).json({
         success: false,
         message: "Valid notification token required"
       });
     }
 
-    const id = crypto
-      .createHash("sha256")
+    const id = crypto.createHash("sha256")
       .update(token)
       .digest("hex");
 
     await db.collection("pushTokens").doc(id).set({
-      token: token,
+      token,
       createdAt: admin.firestore.FieldValue.serverTimestamp()
     }, { merge: true });
 
@@ -133,7 +136,7 @@ app.post("/api/notifications/register", async (req, res) => {
 });
 
 // =====================================
-// REMOVE CUSTOMER NOTIFICATION TOKEN
+// REMOVE NOTIFICATION TOKEN
 // =====================================
 
 app.post("/api/notifications/unregister", async (req, res) => {
@@ -147,8 +150,7 @@ app.post("/api/notifications/unregister", async (req, res) => {
       });
     }
 
-    const id = crypto
-      .createHash("sha256")
+    const id = crypto.createHash("sha256")
       .update(token)
       .digest("hex");
 
@@ -186,8 +188,7 @@ async function verifyAdmin(req, res, next) {
 
     const idToken = authHeader.slice(7);
 
-    const decoded = await admin.auth()
-      .verifyIdToken(idToken);
+    const decoded = await admin.auth().verifyIdToken(idToken);
 
     if (decoded.uid !== MARSHAL_ADMIN_UID) {
       return res.status(403).json({
@@ -197,7 +198,6 @@ async function verifyAdmin(req, res, next) {
     }
 
     req.adminUser = decoded;
-
     next();
 
   } catch (error) {
@@ -211,189 +211,150 @@ async function verifyAdmin(req, res, next) {
 }
 
 // =====================================
-// SEND PUSH NOTIFICATIONS TO CUSTOMERS
+// SEND PUSH NOTIFICATIONS
 // =====================================
 
-app.post(
-  "/api/notifications/send",
-  verifyAdmin,
-  async (req, res) => {
+app.post("/api/notifications/send", verifyAdmin, async (req, res) => {
+  try {
+    const { title, body, url } = req.body;
 
-    try {
-      const { title, body, url } = req.body;
+    if (
+      typeof title !== "string" || !title.trim() ||
+      typeof body !== "string" || !body.trim()
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Notification title and message are required"
+      });
+    }
 
-      if (
-        typeof title !== "string" ||
-        !title.trim() ||
-        typeof body !== "string" ||
-        !body.trim()
-      ) {
-        return res.status(400).json({
-          success: false,
-          message: "Notification title and message are required"
-        });
-      }
+    const snapshot = await db.collection("pushTokens").get();
 
-      const snapshot = await db
-        .collection("pushTokens")
-        .get();
+    const tokens = snapshot.docs
+      .map(doc => ({
+        id: doc.id,
+        token: doc.data().token
+      }))
+      .filter(item =>
+        typeof item.token === "string" && item.token.length > 0
+      );
 
-      const tokens = snapshot.docs
-        .map(doc => ({
-          id: doc.id,
-          token: doc.data().token
-        }))
-        .filter(item =>
-          typeof item.token === "string" &&
-          item.token.length > 0
-        );
+    if (tokens.length === 0) {
+      return res.json({
+        success: true,
+        message: "No registered customers yet",
+        sent: 0,
+        failed: 0
+      });
+    }
 
-      if (tokens.length === 0) {
-        return res.json({
-          success: true,
-          message: "No registered customers yet",
-          sent: 0,
-          failed: 0
-        });
-      }
+    let successCount = 0;
+    let failureCount = 0;
+    const invalidIds = [];
 
-      let successCount = 0;
-      let failureCount = 0;
+    for (let i = 0; i < tokens.length; i += 500) {
+      const batch = tokens.slice(i, i + 500);
 
-      const invalidIds = [];
+      const result = await messaging.sendEachForMulticast({
+        tokens: batch.map(item => item.token),
 
-      // FCM supports up to 500 tokens per multicast request.
-      for (let i = 0; i < tokens.length; i += 500) {
+        notification: {
+          title: title.trim(),
+          body: body.trim()
+        },
 
-        const batch = tokens.slice(i, i + 500);
+        data: {
+          url:
+            typeof url === "string" &&
+            url.startsWith("/") &&
+            !url.startsWith("//")
+              ? url
+              : "/"
+        },
 
-        const result = await messaging.sendEachForMulticast({
-          tokens: batch.map(item => item.token),
-
+        webpush: {
           notification: {
             title: title.trim(),
-            body: body.trim()
+            body: body.trim(),
+            icon: "/icon-192.png"
           },
-
-          data: {
-            url:
-              typeof url === "string" &&
-              url.startsWith("/") &&
-              !url.startsWith("//")
-                ? url
-                : "/"
-          },
-
-          webpush: {
-            notification: {
-              title: title.trim(),
-              body: body.trim(),
-              icon: "/icon-192.png"
-            },
-            fcmOptions: {
-              link: "/"
-            }
+          fcmOptions: {
+            link: "/"
           }
-        });
+        }
+      });
 
-        successCount += result.successCount;
-        failureCount += result.failureCount;
+      successCount += result.successCount;
+      failureCount += result.failureCount;
 
-        result.responses.forEach((response, index) => {
+      result.responses.forEach((response, index) => {
+        if (!response.success) {
+          const errorCode = response.error?.code;
 
-          if (!response.success) {
-
-            const errorCode = response.error?.code;
-
-            if (
-              errorCode ===
-                "messaging/invalid-registration-token" ||
-              errorCode ===
-                "messaging/registration-token-not-registered"
-            ) {
-              invalidIds.push(batch[index].id);
-            }
-
-            console.error(
-              "FCM delivery error:",
-              errorCode
-            );
+          if (
+            errorCode === "messaging/invalid-registration-token" ||
+            errorCode === "messaging/registration-token-not-registered"
+          ) {
+            invalidIds.push(batch[index].id);
           }
 
-        });
-      }
-
-      // Delete expired or invalid tokens.
-      for (let i = 0; i < invalidIds.length; i += 500) {
-
-        const batch = invalidIds.slice(i, i + 500);
-
-        const firestoreBatch = db.batch();
-
-        batch.forEach(id => {
-          firestoreBatch.delete(
-            db.collection("pushTokens").doc(id)
-          );
-        });
-
-        await firestoreBatch.commit();
-      }
-
-      res.json({
-        success: true,
-        message: "Notification sending completed",
-        total: tokens.length,
-        sent: successCount,
-        failed: failureCount,
-        removedInvalidTokens: invalidIds.length
+          console.error("FCM delivery error:", errorCode);
+        }
       });
-
-    } catch (error) {
-
-      console.error("Notification sending error:", error);
-
-      res.status(500).json({
-        success: false,
-        message: "Notification sending failed"
-      });
-
     }
 
-  }
-);
+    for (let i = 0; i < invalidIds.length; i += 500) {
+      const batch = invalidIds.slice(i, i + 500);
+      const firestoreBatch = db.batch();
 
-// =====================================
-// ADMIN: COUNT REGISTERED CUSTOMERS
-// =====================================
-
-app.get(
-  "/api/notifications/count",
-  verifyAdmin,
-  async (req, res) => {
-
-    try {
-      const snapshot = await db
-        .collection("pushTokens")
-        .get();
-
-      res.json({
-        success: true,
-        registeredCustomers: snapshot.size
+      batch.forEach(id => {
+        firestoreBatch.delete(db.collection("pushTokens").doc(id));
       });
 
-    } catch (error) {
-
-      console.error("Token count error:", error);
-
-      res.status(500).json({
-        success: false,
-        message: "Could not count customers"
-      });
-
+      await firestoreBatch.commit();
     }
 
+    res.json({
+      success: true,
+      message: "Notification sending completed",
+      total: tokens.length,
+      sent: successCount,
+      failed: failureCount,
+      removedInvalidTokens: invalidIds.length
+    });
+
+  } catch (error) {
+    console.error("Notification sending error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Notification sending failed"
+    });
   }
-);
+});
+
+// =====================================
+// ADMIN: NOTIFICATION COUNT
+// =====================================
+
+app.get("/api/notifications/count", verifyAdmin, async (req, res) => {
+  try {
+    const snapshot = await db.collection("pushTokens").get();
+
+    res.json({
+      success: true,
+      registeredCustomers: snapshot.size
+    });
+
+  } catch (error) {
+    console.error("Token count error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Could not count customers"
+    });
+  }
+});
 
 // =====================================
 // 404 ROUTE
@@ -411,7 +372,6 @@ app.use((req, res) => {
 // =====================================
 
 app.listen(PORT, () => {
-  console.log(
-    `MARSHAL SHOP API running on port ${PORT}`
-  );
+  console.log(`MARSHAL SHOP running on port ${PORT}`);
 });
+            
