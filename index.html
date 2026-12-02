@@ -324,9 +324,7 @@ footer h2 {
     <div>🛍️</div>
     <h3>Loading Products...</h3>
   </div>
-</div>
-
-<!-- CART -->
+</div><!-- CART -->
 <section class="card">
   <h2 class="section-title">🛒 Your Shopping Cart</h2>
 
@@ -377,6 +375,7 @@ footer h2 {
     <p id="chatStatus" class="status"></p>
   </div>
 </section>
+
 <!-- ADMIN PANEL -->
 <section class="card">
   <h2 class="section-title">🔐 Admin Login</h2>
@@ -447,6 +446,28 @@ footer h2 {
     </button>
 
     <p id="noticeStatus" class="status"></p>
+
+    <hr style="margin:20px 0;border:0;border-top:1px solid #ddd;">
+
+    <!-- ADMIN PUSH NOTIFICATIONS -->
+    <h3 class="section-title">🔔 Send Push Notification</h3>
+
+    <p id="pushCount" class="status">
+      Registered customers will appear here.
+    </p>
+
+    <label>Notification Title</label>
+    <input id="pushTitle" placeholder="Notification title">
+
+    <label>Notification Message</label>
+    <textarea id="pushMessage" rows="3"
+      placeholder="Write notification message"></textarea>
+
+    <button id="sendPushButton" class="primary-btn">
+      🔔 SEND NOTIFICATION
+    </button>
+
+    <p id="pushStatus" class="status"></p>
 
     <hr style="margin:20px 0;border:0;border-top:1px solid #ddd;">
 
@@ -547,7 +568,6 @@ const auth = getAuth(app);
 /* SETTINGS */
 
 const API_URL = "https://marshal-shop.onrender.com";
-
 const WHATSAPP_NUMBER = "2348022816939";
 
 const CLOUDINARY_NAME = "jeh7ddut";
@@ -603,7 +623,6 @@ function displayProducts(products) {
     <div class="product">
       <img src="${escapeHTML(product.image)}"
            alt="${escapeHTML(product.name)}">
-
       <div class="product-info">
         <h3>${escapeHTML(product.name)}</h3>
         <p class="price">₦${formatPrice(product.price)}</p>
@@ -740,6 +759,7 @@ function renderCart() {
 
 document.getElementById("whatsappOrder")
   .addEventListener("click", () => {
+
     if (!cart.length) {
       alert("Your cart is empty. Add products first.");
       return;
@@ -788,7 +808,6 @@ document.getElementById("loginButton")
     }
   });
 
-
 onAuthStateChanged(auth, user => {
   const loginPanel = document.getElementById("loginPanel");
   const adminPanel = document.getElementById("adminPanel");
@@ -806,7 +825,6 @@ onAuthStateChanged(auth, user => {
     }
   }
 });
-
 
 document.getElementById("logoutButton")
   .addEventListener("click", async () => {
@@ -897,13 +915,11 @@ document.getElementById("addProductButton")
     } catch (error) {
       console.error(error);
       status.textContent = error.message;
+
     } finally {
       button.disabled = false;
     }
-  });
-
-
-/* =================================
+  });/* =================================
    SHOP NOTICES
 ================================= */
 
@@ -974,6 +990,138 @@ document.getElementById("publishNotice")
 
 
 /* =================================
+   ADMIN PUSH NOTIFICATIONS
+================================= */
+
+const pushTitle = document.getElementById("pushTitle");
+const pushMessage = document.getElementById("pushMessage");
+const pushButton = document.getElementById("sendPushButton");
+const pushStatus = document.getElementById("pushStatus");
+const pushCount = document.getElementById("pushCount");
+
+
+/* LOAD REGISTERED CUSTOMERS */
+
+async function loadPushCount() {
+  try {
+    const user = auth.currentUser;
+
+    if (!user || user.uid !== ADMIN_UID) {
+      pushCount.textContent = "Admin login required.";
+      return;
+    }
+
+    const idToken = await user.getIdToken();
+
+    const response = await fetch(
+      API_URL + "/api/notifications/count",
+      {
+        method: "GET",
+        headers: {
+          Authorization: "Bearer " + idToken
+        }
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || "Could not load customer count.");
+    }
+
+    pushCount.textContent =
+      "Registered customers: " + result.registeredCustomers;
+
+  } catch (error) {
+    console.error("Push count error:", error);
+    pushCount.textContent = error.message;
+  }
+}
+
+
+/* UPDATE COUNT AFTER ADMIN LOGIN */
+
+onAuthStateChanged(auth, user => {
+  if (user && user.uid === ADMIN_UID) {
+    loadPushCount();
+  } else {
+    pushCount.textContent = "Admin login required.";
+  }
+});
+
+
+/* SEND PUSH NOTIFICATION */
+
+pushButton.addEventListener("click", async () => {
+
+  const title = pushTitle.value.trim();
+  const body = pushMessage.value.trim();
+
+  if (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID) {
+    pushStatus.textContent = "Admin login required.";
+    return;
+  }
+
+  if (!title || !body) {
+    pushStatus.textContent =
+      "Enter notification title and message.";
+    return;
+  }
+
+  try {
+    pushButton.disabled = true;
+    pushStatus.textContent = "Sending notifications...";
+
+    const idToken = await auth.currentUser.getIdToken();
+
+    const response = await fetch(
+      API_URL + "/api/notifications/send",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + idToken
+        },
+        body: JSON.stringify({
+          title: title,
+          body: body,
+          url: "/"
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.message || "Notification sending failed."
+      );
+    }
+
+    pushStatus.textContent =
+      "Notification process completed. Sent: " +
+      result.sent +
+      " | Failed: " +
+      result.failed +
+      " | Total: " +
+      result.total;
+
+    pushTitle.value = "";
+    pushMessage.value = "";
+
+    await loadPushCount();
+
+  } catch (error) {
+    console.error("Push notification error:", error);
+    pushStatus.textContent = error.message;
+
+  } finally {
+    pushButton.disabled = false;
+  }
+});
+
+
+/* =================================
    CUSTOMER LIVE CHAT
 ================================= */
 
@@ -1037,9 +1185,18 @@ function listenCustomerMessages() {
           <div style="padding:9px;margin:7px 0;background:${
             message.sender === "admin" ? "#fff1cc" : "#eeeeee"
           };border-radius:8px;">
-            <strong>${message.sender === "admin" ? "MARSHAL SHOP" : "You"}</strong>
-            <p style="margin-top:5px;">${escapeHTML(message.text || "")}</p>
-            ${message.image ? `<img src="${escapeHTML(message.image)}" style="max-width:100%;max-height:160px;border-radius:7px;margin-top:7px;">` : ""}
+
+            <strong>
+              ${message.sender === "admin" ? "MARSHAL SHOP" : "You"}
+            </strong>
+
+            <p style="margin-top:5px;">
+              ${escapeHTML(message.text || "")}
+            </p>
+
+            ${message.image
+              ? `<img src="${escapeHTML(message.image)}" style="max-width:100%;max-height:160px;border-radius:7px;margin-top:7px;">`
+              : ""}
           </div>
         `;
       }).join("");
@@ -1111,10 +1268,7 @@ document.getElementById("closeChat")
       customerMessageStop();
       customerMessageStop = null;
     }
-  });
-
-
-/* =================================
+  });/* =================================
    ADMIN CHAT LIST
 ================================= */
 
@@ -1176,9 +1330,18 @@ function openAdminChat(chatId) {
           <div style="padding:9px;margin:7px 0;background:${
             message.sender === "admin" ? "#fff1cc" : "#eeeeee"
           };border-radius:8px;">
-            <strong>${message.sender === "admin" ? "You (Admin)" : "Customer"}</strong>
-            <p style="margin-top:5px;">${escapeHTML(message.text || "")}</p>
-            ${message.image ? `<img src="${escapeHTML(message.image)}" style="max-width:100%;max-height:160px;border-radius:7px;margin-top:7px;">` : ""}
+
+            <strong>
+              ${message.sender === "admin" ? "You (Admin)" : "Customer"}
+            </strong>
+
+            <p style="margin-top:5px;">
+              ${escapeHTML(message.text || "")}
+            </p>
+
+            ${message.image
+              ? `<img src="${escapeHTML(message.image)}" style="max-width:100%;max-height:160px;border-radius:7px;margin-top:7px;">`
+              : ""}
           </div>
         `;
       }).join("");
@@ -1260,7 +1423,10 @@ onAuthStateChanged(auth, user => {
 
 /* INITIAL CART */
 
-renderCart();/* =================================
+renderCart();
+
+
+/* =================================
    PUSH NOTIFICATIONS
 ================================= */
 
@@ -1276,9 +1442,10 @@ const notificationStatus =
 notificationButton.addEventListener("click", async () => {
 
   try {
-
     notificationButton.disabled = true;
-    notificationStatus.textContent = "Checking notification support...";
+
+    notificationStatus.textContent =
+      "Checking notification support...";
 
     if (!("Notification" in window)) {
       throw new Error("This browser does not support notifications.");
@@ -1343,9 +1510,7 @@ notificationButton.addEventListener("click", async () => {
     notificationStatus.textContent = error.message;
 
     notificationButton.disabled = false;
-
   }
-
 });
 
 
