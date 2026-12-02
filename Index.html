@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<meta name="description" content="MARSHAL SHOP - Quality Products, Trusted Service">
+<link rel="manifest" href="/manifest.json">
+<title>MARSHAL SHOP</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f5ef;
+  color: #171717;
+}
+
+header {
+  background: #101010;
+  color: #d5ad55;
+  padding: 18px;
+  text-align: center;
+}
+
+header h1 {
+  letter-spacing: 2px;
+}
+
+header p {
+  color: white;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.hero {
+  background: linear-gradient(120deg,#101010,#393939);
+  color: white;
+  padding: 40px 15px;
+  text-align: center;
+}
+
+.hero h2 {
+  color: #d5ad55;
+  margin-bottom: 12px;
+  font-size: 27px;
+}
+
+.hero p {
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 16px;
+}
+
+.section-title {
+  margin: 22px 0 14px;
+  font-size: 21px;
+}
+
+button {
+  cursor: pointer;
+}
+
+.search {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin: 15px 0;
+  font-size: 15px;
+}
+
+.categories {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 5px 0 15px;
+}
+
+.categories button {
+  border: 1px solid #d5ad55;
+  background: white;
+  padding: 10px 16px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.categories button.active {
+  background: #101010;
+  color: #d5ad55;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 13px;
+}
+
+.product {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px #00000012;
+}
+
+.product img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  background: #eee;
+}
+
+.product-info {
+  padding: 11px;
+}
+
+.product h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.price {
+  color: #9b741e;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.product button,
+.primary-btn {
+  width: 100%;
+  border: 0;
+  background: #101010;
+  color: #d5ad55;
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.empty-products {
+  text-align: center;
+  padding: 35px 10px;
+  background: white;
+  border-radius: 10px;
+  grid-column: 1/-1;
+}
+
+.empty-products div {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.card {
+  background: white;
+  padding: 17px;
+  border-radius: 10px;
+  margin-top: 20px;
+  box-shadow: 0 2px 8px #00000010;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0 13px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+label {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.status {
+  font-size: 13px;
+  margin: 8px 0;
+  color: #666;
+}
+
+footer {
+  margin-top: 35px;
+  padding: 25px 15px;
+  background: #101010;
+  color: white;
+  text-align: center;
+  line-height: 1.7;
+}
+
+footer h2 {
+  color: #d5ad55;
+}
+
+.whatsapp-btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  background: #168b48;
+  color: white;
+  padding: 13px;
+  border-radius: 7px;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.cart-item button {
+  background: transparent;
+  color: #b00020;
+  border: 0;
+}
+
+.total {
+  font-weight: bold;
+  font-size: 19px;
+  margin: 15px 0;
+}
+
+#adminPanel {
+  display: none;
+}
+
+#chatWindow {
+  display: none;
+}
+
+#noticeArea:empty {
+  display: none;
+}
+
+@media(min-width:650px) {
+  .products {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+  }
+
+  .product img {
+    height: 190px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>MARSHAL SHOP</h1>
+  <p>Quality Products • Trusted Service</p>
+</header>
+
+<section class="hero">
+  <h2>Shopping Made Easy</h2>
+  <p>
+    Discover quality products at affordable prices.<br>
+    Welcome to MARSHAL SHOP.
+  </p>
+</section>
+
+<!-- INSTALL APP -->
+<section class="container">
+  <button id="installButton" class="primary-btn">
+    📲 INSTALL MARSHAL SHOP
+  </button>
+  <p id="installStatus" class="status"></p>
+</section>
+
+<!-- PUSH NOTIFICATION -->
+<section class="container card" style="text-align:center;border:1px solid #d5ad55;">
+  <h3>MARSHAL SHOP ALERTS</h3>
+  <p style="margin:10px 0;">
+    Enable notifications to receive new product updates.
+  </p>
+  <button id="enableNotifications" class="primary-btn">
+    🔔 ENABLE NOTIFICATIONS
+  </button>
+  <p id="notificationStatus" class="status"></p>
+</section>
+
+<main class="container">
+
+<!-- NOTICES -->
+<section class="card">
+  <h2 class="section-title">📢 Shop Announcements</h2>
+  <div id="noticeArea">
+    <p class="status">No announcements yet.</p>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<h2 class="section-title">Our Products</h2>
+
+<input
+  class="search"
+  id="searchInput"
+  placeholder="Search products..."
+>
+
+<div class="categories">
+  <button class="active" data-category="All">All</button>
+  <button data-category="Fashion">Fashion</button>
+  <button data-category="Shoes">Shoes</button>
+  <button data-category="Bags">Bags</button>
+  <button data-category="Phones">Phones</button>
+  <button data-category="Others">Others</button>
+</div>
+
+<div id="productsContainer" class="products">
+  <div class="empty-products">
+    <div>🛍️</div>
+    <h3>Loading Products...</h3>
+  </div>
+</div>
+
+<!-- CART -->
+<section class="card">
+  <h2 class="section-title">🛒 Your Shopping Cart</h2>
+
+  <div id="cartItems">
+    <p class="status">Your cart is empty.</p>
+  </div>
+
+  <div class="total">
+    Total: ₦<span id="cartTotal">0</span>
+  </div>
+
+  <button id="whatsappOrder" class="whatsapp-btn">
+    ORDER THROUGH WHATSAPP
+  </button>
+</section>
+
+<!-- LIVE CHAT -->
+<section class="card">
+  <h2 class="section-title">💬 Customer Live Chat</h2>
+  <p>Need help? Chat with MARSHAL SHOP.</p>
+
+  <button id="openChat" class="primary-btn" style="margin-top:12px;">
+    OPEN LIVE CHAT
+  </button>
+
+  <div id="chatWindow">
+    <div id="chatMessages"
+      style="height:250px;overflow-y:auto;border:1px solid #ddd;padding:10px;margin:12px 0;border-radius:8px;">
+    </div>
+
+    <input id="customerName" placeholder="Your name">
+
+    <input id="customerMessage" placeholder="Write your message...">
+
+    <label for="chatImage">Choose image from phone</label>
+    <input id="chatImage" type="file" accept="image/*">
+
+    <button id="sendChat" class="primary-btn">
+      SEND MESSAGE
+    </button>
+
+    <button id="closeChat"
+      class="primary-btn"
+      style="background:#777;color:white;margin-top:8px;">
+      CLOSE CHAT
+    </button>
+
+    <p id="chatStatus" class="status"></p>
+  </div>
+</section>
+<!-- ADMIN PANEL -->
+<section class="card">
+  <h2 class="section-title">🔐 Admin Login</h2>
+
+  <div id="loginPanel">
+    <label>Email Address</label>
+    <input id="adminEmail" type="email" placeholder="Admin email">
+
+    <label>Password</label>
+    <input id="adminPassword" type="password" placeholder="Password">
+
+    <button id="loginButton" class="primary-btn">
+      LOGIN
+    </button>
+
+    <p id="loginStatus" class="status"></p>
+  </div>
+
+  <div id="adminPanel">
+
+    <h3>Welcome Admin</h3>
+    <p class="status">Manage MARSHAL SHOP here.</p>
+
+    <h3 class="section-title">Add Product</h3>
+
+    <label>Product Name</label>
+    <input id="productName" placeholder="Product name">
+
+    <label>Product Price (₦)</label>
+    <input id="productPrice" type="number" placeholder="Product price">
+
+    <label>Category</label>
+    <select id="productCategory">
+      <option value="Fashion">Fashion</option>
+      <option value="Shoes">Shoes</option>
+      <option value="Bags">Bags</option>
+      <option value="Phones">Phones</option>
+      <option value="Others">Others</option>
+    </select>
+
+    <label>Description</label>
+    <textarea id="productDescription" rows="3"
+      placeholder="Product description"></textarea>
+
+    <label>Product Image</label>
+    <input id="productImage" type="file" accept="image/*">
+
+    <button id="addProductButton" class="primary-btn">
+      ADD PRODUCT
+    </button>
+
+    <p id="adminStatus" class="status"></p>
+
+    <hr style="margin:20px 0;border:0;border-top:1px solid #ddd;">
+
+    <!-- ADMIN NOTICE -->
+    <h3 class="section-title">📢 Create Shop Notice</h3>
+
+    <label>Notice Title</label>
+    <input id="noticeTitle" placeholder="Notice title">
+
+    <label>Notice Message</label>
+    <textarea id="noticeMessage" rows="3"
+      placeholder="Write announcement for customers"></textarea>
+
+    <button id="publishNotice" class="primary-btn">
+      PUBLISH NOTICE
+    </button>
+
+    <p id="noticeStatus" class="status"></p>
+
+    <hr style="margin:20px 0;border:0;border-top:1px solid #ddd;">
+
+    <!-- ADMIN CHAT -->
+    <h3 class="section-title">💬 Customer Messages</h3>
+
+    <div id="adminChatList">
+      <p class="status">Customer conversations will appear here.</p>
+    </div>
+
+    <div id="adminChatWindow" style="display:none;">
+      <h4 id="adminChatCustomer"></h4>
+
+      <div id="adminChatMessages"
+        style="height:230px;overflow-y:auto;border:1px solid #ddd;padding:10px;margin:12px 0;border-radius:8px;">
+      </div>
+
+      <input id="adminReply" placeholder="Write your reply...">
+
+      <label for="adminReplyImage">Choose reply image</label>
+      <input id="adminReplyImage" type="file" accept="image/*">
+
+      <button id="sendAdminReply" class="primary-btn">
+        SEND REPLY
+      </button>
+
+      <p id="adminReplyStatus" class="status"></p>
+    </div>
+
+    <button id="logoutButton" class="primary-btn"
+      style="background:#a32222;color:white;margin-top:20px;">
+      LOGOUT
+    </button>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h2>MARSHAL SHOP</h2>
+  <p>Your trusted online supermarket.</p>
+  <p>Quality Products • Trusted Service</p>
+  <p>© 2026 MARSHAL SHOP. All Rights Reserved.</p>
+</footer>
+
+<!-- FIREBASE JAVASCRIPT -->
+<script type="module">
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  onSnapshot,
+  addDoc,
+  serverTimestamp,
+  query,
+  orderBy,
+  doc
+} from
+"https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from
+"https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+  getMessaging,
+  getToken,
+  isSupported
+} from
+"https://www.gstatic.com/firebasejs/13.4.0/firebase-messaging.js";
+
+
+/* FIREBASE CONFIG */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC9IFnV0q0LSU4AQcWJPtJj9p1hYUnCD_0",
+  authDomain: "mashal-shop.firebaseapp.com",
+  projectId: "mashal-shop",
+  storageBucket: "mashal-shop.firebasestorage.app",
+  messagingSenderId: "684753959732",
+  appId: "1:684753959732:web:ff51a8c38d43d6ba648361",
+  measurementId: "G-3ZZRCN47EE"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+
+/* SETTINGS */
+
+const API_URL = "https://marshal-shop.onrender.com";
+
+const WHATSAPP_NUMBER = "2348022816939";
+
+const CLOUDINARY_NAME = "jeh7ddut";
+const CLOUDINARY_PRESET = "marshal_upload";
+
+const ADMIN_UID = "EcWOngttGJMFS0Bc8sTVbggV4BC3";
+
+let allProducts = [];
+let cart = [];
+let selectedCategory = "All";
+
+let currentChatId = null;
+let stopCurrentChat = null;
+let stopAdminMessages = null;
+let currentAdminUser = null;
+
+
+/* SAFE HTML */
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+
+
+/* FORMAT PRICE */
+
+function formatPrice(price) {
+  return Number(price || 0).toLocaleString("en-NG");
+}/* =================================
+   PRODUCTS
+================================= */
+
+function displayProducts(products) {
+  const container = document.getElementById("productsContainer");
+
+  if (!products.length) {
+    container.innerHTML = `
+      <div class="empty-products">
+        <div>🛍️</div>
+        <h3>Products Coming Soon</h3>
+        <p>Our products will appear here.</p>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = products.map(product => `
+    <div class="product">
+      <img src="${escapeHTML(product.image)}"
+           alt="${escapeHTML(product.name)}">
+
+      <div class="product-info">
+        <h3>${escapeHTML(product.name)}</h3>
+        <p class="price">₦${formatPrice(product.price)}</p>
+        <p style="font-size:13px;margin-bottom:10px;">
+          ${escapeHTML(product.description || "")}
+        </p>
+        <button data-add="${escapeHTML(product.id)}">
+          ADD TO CART
+        </button>
+      </div>
+    </div>
+  `).join("");
+
+  container.querySelectorAll("[data-add]").forEach(button => {
+    button.addEventListener("click", () => {
+      addToCart(button.dataset.add);
+    });
+  });
+}
+
+
+/* LIVE PRODUCTS */
+
+onSnapshot(collection(db, "products"), snapshot => {
+  allProducts = snapshot.docs.map(item => ({
+    id: item.id,
+    ...item.data()
+  }));
+
+  applyFilters();
+
+}, error => {
+  console.error(error);
+  document.getElementById("productsContainer").innerHTML =
+    "<p>Unable to load products. Please refresh.</p>";
+});
+
+
+/* SEARCH AND CATEGORY */
+
+function applyFilters() {
+  const search = document.getElementById("searchInput")
+    .value.toLowerCase();
+
+  const filtered = allProducts.filter(product => {
+    const matchesSearch =
+      String(product.name || "").toLowerCase().includes(search);
+
+    const matchesCategory =
+      selectedCategory === "All" ||
+      product.category === selectedCategory;
+
+    return matchesSearch && matchesCategory;
+  });
+
+  displayProducts(filtered);
+}
+
+document.getElementById("searchInput")
+  .addEventListener("input", applyFilters);
+
+document.querySelectorAll("[data-category]").forEach(button => {
+  button.addEventListener("click", () => {
+    selectedCategory = button.dataset.category;
+
+    document.querySelectorAll("[data-category]")
+      .forEach(item => item.classList.remove("active"));
+
+    button.classList.add("active");
+    applyFilters();
+  });
+});
+
+
+/* =================================
+   SHOPPING CART
+================================= */
+
+function addToCart(productId) {
+  const product = allProducts.find(item => item.id === productId);
+
+  if (!product) return;
+
+  const existing = cart.find(item => item.id === productId);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({
+      id: product.id,
+      name: product.name,
+      price: Number(product.price || 0),
+      quantity: 1
+    });
+  }
+
+  renderCart();
+}
+
+function renderCart() {
+  const cartItems = document.getElementById("cartItems");
+
+  if (!cart.length) {
+    cartItems.innerHTML =
+      '<p class="status">Your cart is empty.</p>';
+  } else {
+    cartItems.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <div>
+          <strong>${escapeHTML(item.name)}</strong><br>
+          ₦${formatPrice(item.price)} × ${item.quantity}
+        </div>
+        <button data-remove="${escapeHTML(item.id)}">
+          REMOVE
+        </button>
+      </div>
+    `).join("");
+
+    cartItems.querySelectorAll("[data-remove]").forEach(button => {
+      button.addEventListener("click", () => {
+        cart = cart.filter(item => item.id !== button.dataset.remove);
+        renderCart();
+      });
+    });
+  }
+
+  const total = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity, 0
+  );
+
+  document.getElementById("cartTotal").textContent =
+    formatPrice(total);
+}
+
+document.getElementById("whatsappOrder")
+  .addEventListener("click", () => {
+    if (!cart.length) {
+      alert("Your cart is empty. Add products first.");
+      return;
+    }
+
+    const total = cart.reduce(
+      (sum, item) => sum + item.price * item.quantity, 0
+    );
+
+    let message = "Hello MARSHAL SHOP, I want to order:\n\n";
+
+    cart.forEach(item => {
+      message += `${item.name} x ${item.quantity} = ₦${
+        formatPrice(item.price * item.quantity)
+      }\n`;
+    });
+
+    message += `\nTotal: ₦${formatPrice(total)}`;
+
+    window.open(
+      "https://wa.me/" + WHATSAPP_NUMBER +
+      "?text=" + encodeURIComponent(message),
+      "_blank"
+    );
+  });
+
+
+/* =================================
+   ADMIN LOGIN
+================================= */
+
+document.getElementById("loginButton")
+  .addEventListener("click", async () => {
+
+    const email = document.getElementById("adminEmail").value.trim();
+    const password = document.getElementById("adminPassword").value;
+    const status = document.getElementById("loginStatus");
+
+    try {
+      status.textContent = "Logging in...";
+
+      await signInWithEmailAndPassword(auth, email, password);
+
+    } catch (error) {
+      status.textContent = error.message;
+    }
+  });
+
+
+onAuthStateChanged(auth, user => {
+  const loginPanel = document.getElementById("loginPanel");
+  const adminPanel = document.getElementById("adminPanel");
+
+  if (user && user.uid === ADMIN_UID) {
+    loginPanel.style.display = "none";
+    adminPanel.style.display = "block";
+  } else {
+    loginPanel.style.display = "block";
+    adminPanel.style.display = "none";
+
+    if (user) {
+      signOut(auth);
+      alert("You are not authorized as admin.");
+    }
+  }
+});
+
+
+document.getElementById("logoutButton")
+  .addEventListener("click", async () => {
+    await signOut(auth);
+  });
+
+
+/* =================================
+   CLOUDINARY IMAGE UPLOAD
+================================= */
+
+async function uploadImage(file) {
+  const formData = new FormData();
+
+  formData.append("file", file);
+  formData.append("upload_preset", CLOUDINARY_PRESET);
+
+  const response = await fetch(
+    `https://api.cloudinary.com/v1_1/${CLOUDINARY_NAME}/image/upload`,
+    {
+      method: "POST",
+      body: formData
+    }
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.error?.message || "Image upload failed.");
+  }
+
+  return result.secure_url;
+}
+
+
+/* =================================
+   ADD PRODUCT
+================================= */
+
+document.getElementById("addProductButton")
+  .addEventListener("click", async () => {
+
+    const status = document.getElementById("adminStatus");
+    const button = document.getElementById("addProductButton");
+
+    const name = document.getElementById("productName").value.trim();
+    const price = Number(document.getElementById("productPrice").value);
+    const category = document.getElementById("productCategory").value;
+    const description =
+      document.getElementById("productDescription").value.trim();
+
+    const file = document.getElementById("productImage").files[0];
+
+    if (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID) {
+      status.textContent = "Admin login required.";
+      return;
+    }
+
+    if (!name || !Number.isFinite(price) || price <= 0 || !file) {
+      status.textContent = "Enter product name, valid price and image.";
+      return;
+    }
+
+    try {
+      button.disabled = true;
+      status.textContent = "Uploading image...";
+
+      const imageUrl = await uploadImage(file);
+
+      status.textContent = "Saving product...";
+
+      await addDoc(collection(db, "products"), {
+        name,
+        price,
+        category,
+        description,
+        image: imageUrl,
+        createdAt: serverTimestamp()
+      });
+
+      status.textContent = "Product added successfully!";
+
+      document.getElementById("productName").value = "";
+      document.getElementById("productPrice").value = "";
+      document.getElementById("productDescription").value = "";
+      document.getElementById("productImage").value = "";
+
+    } catch (error) {
+      console.error(error);
+      status.textContent = error.message;
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+
+/* =================================
+   SHOP NOTICES
+================================= */
+
+onSnapshot(
+  query(collection(db, "notices"), orderBy("createdAt", "desc")),
+  snapshot => {
+
+    const area = document.getElementById("noticeArea");
+
+    if (snapshot.empty) {
+      area.innerHTML = '<p class="status">No announcements yet.</p>';
+      return;
+    }
+
+    area.innerHTML = snapshot.docs.map(item => {
+      const notice = item.data();
+
+      return `
+        <div style="padding:12px;margin:10px 0;background:#fff8e7;border-left:4px solid #d5ad55;border-radius:6px;">
+          <h3>${escapeHTML(notice.title)}</h3>
+          <p style="margin-top:7px;line-height:1.5;">
+            ${escapeHTML(notice.message)}
+          </p>
+        </div>
+      `;
+    }).join("");
+
+  },
+  error => console.error("Notice error:", error)
+);
+
+
+/* ADMIN PUBLISH NOTICE */
+
+document.getElementById("publishNotice")
+  .addEventListener("click", async () => {
+
+    const title = document.getElementById("noticeTitle").value.trim();
+    const message = document.getElementById("noticeMessage").value.trim();
+    const status = document.getElementById("noticeStatus");
+
+    if (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID) {
+      status.textContent = "Admin login required.";
+      return;
+    }
+
+    if (!title || !message) {
+      status.textContent = "Enter notice title and message.";
+      return;
+    }
+
+    try {
+      await addDoc(collection(db, "notices"), {
+        title,
+        message,
+        createdAt: serverTimestamp()
+      });
+
+      document.getElementById("noticeTitle").value = "";
+      document.getElementById("noticeMessage").value = "";
+
+      status.textContent = "Notice published successfully!";
+
+    } catch (error) {
+      status.textContent = error.message;
+    }
+  });
+
+
+/* =================================
+   CUSTOMER LIVE CHAT
+================================= */
+
+let customerChatId = null;
+let customerMessageStop = null;
+
+document.getElementById("openChat")
+  .addEventListener("click", async () => {
+
+    const nameInput = document.getElementById("customerName");
+    const status = document.getElementById("chatStatus");
+
+    document.getElementById("chatWindow").style.display = "block";
+
+    if (customerChatId) return;
+
+    const name = nameInput.value.trim();
+
+    if (!name) {
+      status.textContent = "Please enter your name first.";
+      return;
+    }
+
+    try {
+      status.textContent = "Connecting to chat...";
+
+      const chat = await addDoc(collection(db, "chats"), {
+        customerName: name,
+        createdAt: serverTimestamp()
+      });
+
+      customerChatId = chat.id;
+
+      status.textContent = "Connected. You can send a message.";
+
+      listenCustomerMessages();
+
+    } catch (error) {
+      status.textContent = error.message;
+    }
+  });
+
+
+function listenCustomerMessages() {
+  if (customerMessageStop) customerMessageStop();
+
+  const messagesRef = collection(
+    db, "chats", customerChatId, "messages"
+  );
+
+  customerMessageStop = onSnapshot(
+    query(messagesRef, orderBy("createdAt", "asc")),
+    snapshot => {
+
+      const area = document.getElementById("chatMessages");
+
+      area.innerHTML = snapshot.docs.map(item => {
+        const message = item.data();
+
+        return `
+          <div style="padding:9px;margin:7px 0;background:${
+            message.sender === "admin" ? "#fff1cc" : "#eeeeee"
+          };border-radius:8px;">
+            <strong>${message.sender === "admin" ? "MARSHAL SHOP" : "You"}</strong>
+            <p style="margin-top:5px;">${escapeHTML(message.text || "")}</p>
+            ${message.image ? `<img src="${escapeHTML(message.image)}" style="max-width:100%;max-height:160px;border-radius:7px;margin-top:7px;">` : ""}
+          </div>
+        `;
+      }).join("");
+
+      area.scrollTop = area.scrollHeight;
+    },
+    error => console.error("Customer chat error:", error)
+  );
+}
+
+
+/* SEND CUSTOMER MESSAGE */
+
+document.getElementById("sendChat")
+  .addEventListener("click", async () => {
+
+    const text = document.getElementById("customerMessage").value.trim();
+    const file = document.getElementById("chatImage").files[0];
+    const status = document.getElementById("chatStatus");
+
+    if (!customerChatId) {
+      status.textContent = "Open the chat and enter your name first.";
+      return;
+    }
+
+    if (!text && !file) {
+      status.textContent = "Write a message or choose an image.";
+      return;
+    }
+
+    try {
+      status.textContent = "Sending message...";
+
+      let imageUrl = "";
+
+      if (file) {
+        imageUrl = await uploadImage(file);
+      }
+
+      await addDoc(
+        collection(db, "chats", customerChatId, "messages"),
+        {
+          text,
+          image: imageUrl,
+          sender: "customer",
+          createdAt: serverTimestamp()
+        }
+      );
+
+      document.getElementById("customerMessage").value = "";
+      document.getElementById("chatImage").value = "";
+
+      status.textContent = "Message sent.";
+
+    } catch (error) {
+      status.textContent = error.message;
+    }
+  });
+
+
+/* CLOSE CUSTOMER CHAT */
+
+document.getElementById("closeChat")
+  .addEventListener("click", () => {
+
+    document.getElementById("chatWindow").style.display = "none";
+
+    if (customerMessageStop) {
+      customerMessageStop();
+      customerMessageStop = null;
+    }
+  });
+
+
+/* =================================
+   ADMIN CHAT LIST
+================================= */
+
+function listenAdminChats() {
+  if (stopAdminMessages) stopAdminMessages();
+
+  stopAdminMessages = onSnapshot(
+    query(collection(db, "chats"), orderBy("createdAt", "desc")),
+    snapshot => {
+
+      const area = document.getElementById("adminChatList");
+
+      if (snapshot.empty) {
+        area.innerHTML = "<p>No customer messages yet.</p>";
+        return;
+      }
+
+      area.innerHTML = snapshot.docs.map(item => `
+        <button
+          data-chat="${escapeHTML(item.id)}"
+          style="display:block;width:100%;padding:12px;margin:7px 0;background:#fff8e7;border:1px solid #d5ad55;border-radius:7px;text-align:left;">
+          💬 ${escapeHTML(item.data().customerName || "Customer")}
+        </button>
+      `).join("");
+
+      area.querySelectorAll("[data-chat]").forEach(button => {
+        button.addEventListener("click", () => {
+          openAdminChat(button.dataset.chat);
+        });
+      });
+    },
+    error => console.error("Admin chat list error:", error)
+  );
+}
+
+
+/* OPEN CUSTOMER CONVERSATION */
+
+function openAdminChat(chatId) {
+  currentChatId = chatId;
+
+  document.getElementById("adminChatWindow").style.display = "block";
+
+  if (stopCurrentChat) stopCurrentChat();
+
+  stopCurrentChat = onSnapshot(
+    query(
+      collection(db, "chats", chatId, "messages"),
+      orderBy("createdAt", "asc")
+    ),
+    snapshot => {
+
+      const area = document.getElementById("adminChatMessages");
+
+      area.innerHTML = snapshot.docs.map(item => {
+        const message = item.data();
+
+        return `
+          <div style="padding:9px;margin:7px 0;background:${
+            message.sender === "admin" ? "#fff1cc" : "#eeeeee"
+          };border-radius:8px;">
+            <strong>${message.sender === "admin" ? "You (Admin)" : "Customer"}</strong>
+            <p style="margin-top:5px;">${escapeHTML(message.text || "")}</p>
+            ${message.image ? `<img src="${escapeHTML(message.image)}" style="max-width:100%;max-height:160px;border-radius:7px;margin-top:7px;">` : ""}
+          </div>
+        `;
+      }).join("");
+
+      area.scrollTop = area.scrollHeight;
+    },
+    error => console.error("Admin messages error:", error)
+  );
+}
+
+
+/* ADMIN SEND REPLY */
+
+document.getElementById("sendAdminReply")
+  .addEventListener("click", async () => {
+
+    const text = document.getElementById("adminReply").value.trim();
+    const file = document.getElementById("adminReplyImage").files[0];
+    const status = document.getElementById("adminReplyStatus");
+
+    if (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID) {
+      status.textContent = "Admin login required.";
+      return;
+    }
+
+    if (!currentChatId) {
+      status.textContent = "Select a customer conversation first.";
+      return;
+    }
+
+    if (!text && !file) {
+      status.textContent = "Write a reply or choose an image.";
+      return;
+    }
+
+    try {
+      status.textContent = "Sending reply...";
+
+      let imageUrl = "";
+
+      if (file) {
+        imageUrl = await uploadImage(file);
+      }
+
+      await addDoc(
+        collection(db, "chats", currentChatId, "messages"),
+        {
+          text,
+          image: imageUrl,
+          sender: "admin",
+          createdAt: serverTimestamp()
+        }
+      );
+
+      document.getElementById("adminReply").value = "";
+      document.getElementById("adminReplyImage").value = "";
+
+      status.textContent = "Reply sent.";
+
+    } catch (error) {
+      status.textContent = error.message;
+    }
+  });
+
+
+/* START ADMIN CHAT LIST AFTER LOGIN */
+
+onAuthStateChanged(auth, user => {
+  if (user && user.uid === ADMIN_UID) {
+    listenAdminChats();
+  } else {
+    if (stopAdminMessages) {
+      stopAdminMessages();
+      stopAdminMessages = null;
+    }
+  }
+});
+
+
+/* INITIAL CART */
+
+renderCart();/* =================================
+   PUSH NOTIFICATIONS
+================================= */
+
+const VAPID_KEY =
+"BLUJXnsJPL-DblA93p7HGwhan80deyba5AJK2NMGwiTDMe0Ui9_bxakejQPKzOVneQSGL5RDX9Af-3nKVSxK4hY";
+
+const notificationButton =
+  document.getElementById("enableNotifications");
+
+const notificationStatus =
+  document.getElementById("notificationStatus");
+
+notificationButton.addEventListener("click", async () => {
+
+  try {
+
+    notificationButton.disabled = true;
+    notificationStatus.textContent = "Checking notification support...";
+
+    if (!("Notification" in window)) {
+      throw new Error("This browser does not support notifications.");
+    }
+
+    if (!("serviceWorker" in navigator)) {
+      throw new Error("Service Worker is not supported.");
+    }
+
+    if (!await isSupported()) {
+      throw new Error("Firebase Messaging is not supported.");
+    }
+
+    const permission = await Notification.requestPermission();
+
+    if (permission !== "granted") {
+      throw new Error("Notification permission was not granted.");
+    }
+
+    const registration = await navigator.serviceWorker.register(
+      "/firebase-messaging-sw.js"
+    );
+
+    const messaging = getMessaging(app);
+
+    const token = await getToken(messaging, {
+      vapidKey: VAPID_KEY,
+      serviceWorkerRegistration: registration
+    });
+
+    if (!token) {
+      throw new Error("Could not generate notification token.");
+    }
+
+    const response = await fetch(
+      API_URL + "/api/notifications/register",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ token })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || "Registration failed.");
+    }
+
+    notificationStatus.textContent =
+      "Notifications enabled successfully!";
+
+    notificationButton.textContent =
+      "✓ NOTIFICATIONS ENABLED";
+
+  } catch (error) {
+
+    console.error("Notification error:", error);
+
+    notificationStatus.textContent = error.message;
+
+    notificationButton.disabled = false;
+
+  }
+
+});
+
+
+/* =================================
+   INSTALL MARSHAL SHOP
+================================= */
+
+let deferredInstallPrompt = null;
+
+const installButton =
+  document.getElementById("installButton");
+
+const installStatus =
+  document.getElementById("installStatus");
+
+
+window.addEventListener("beforeinstallprompt", event => {
+
+  event.preventDefault();
+
+  deferredInstallPrompt = event;
+
+  installButton.style.display = "block";
+
+  installStatus.textContent =
+    "MARSHAL SHOP is ready to install.";
+
+});
+
+
+installButton.addEventListener("click", async () => {
+
+  if (deferredInstallPrompt) {
+
+    deferredInstallPrompt.prompt();
+
+    const result = await deferredInstallPrompt.userChoice;
+
+    if (result.outcome === "accepted") {
+      installStatus.textContent =
+        "MARSHAL SHOP installation accepted!";
+    } else {
+      installStatus.textContent =
+        "Installation cancelled.";
+    }
+
+    deferredInstallPrompt = null;
+
+  } else {
+
+    installStatus.textContent =
+      "Open Chrome menu and choose Add to Home screen or Install app.";
+
+  }
+
+});
+
+
+window.addEventListener("appinstalled", () => {
+
+  installStatus.textContent =
+    "MARSHAL SHOP has been installed successfully!";
+
+  installButton.style.display = "none";
+
+});
+
+
+/* CHECK IF ALREADY INSTALLED */
+
+if (
+  window.matchMedia("(display-mode: standalone)").matches ||
+  window.navigator.standalone === true
+) {
+
+  installButton.style.display = "none";
+
+  installStatus.textContent =
+    "MARSHAL SHOP is already installed.";
+
+}
+
+
+/* =================================
+   END OF MARSHAL SHOP
+================================= */
+
+</script>
+
+</body>
+</html>
