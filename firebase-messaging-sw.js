@@ -1,3 +1,4 @@
+
 importScripts("https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js");
 importScripts("https://www.gstatic.com/firebasejs/13.4.0/firebase-messaging-compat.js");
 
@@ -20,14 +21,14 @@ messaging.onBackgroundMessage((payload) => {
     body:
       payload.notification?.body ||
       "You have a new update from MARSHAL SHOP.",
-    icon: "/favicon.ico",
-    badge: "/favicon.ico",
+    icon: "/icon-192.png",
+    badge: "/icon-192.png",
     data: {
       url: payload.data?.url || "/"
     }
   };
 
-  self.registration.showNotification(title, options);
+  return self.registration.showNotification(title, options);
 });
 
 self.addEventListener("notificationclick", (event) => {
@@ -39,4 +40,3 @@ self.addEventListener("notificationclick", (event) => {
     clients.openWindow(url)
   );
 });
-                      
