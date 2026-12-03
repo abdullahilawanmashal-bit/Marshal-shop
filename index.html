@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+⅞<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -1259,6 +1259,50 @@ async function enableNotifications() {
 window.enableNotifications = enableNotifications;
 
 async function sendBroadcastNotification() {
+  if (auth.currentUser?.uid !== ADMIN_UID) {
+    alert("Admin login required.");
+    return;
+  }
+
+  const title = document.getElementById("notificationTitle").value.trim();
+  const message = document.getElementById("notificationMessage").value.trim();
+  const status = document.getElementById("broadcastStatus");
+
+  if (!title || !message) {
+    status.textContent = "Enter notification title and message.";
+    return;
+  }
+
+  status.textContent = "Sending notification...";
+
+  try {
+    const idToken = await auth.currentUser.getIdToken();
+
+    const response = await fetch(API_URL + "/api/notifications/send", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + idToken
+      },
+      body: JSON.stringify({
+        title: title,
+        body: message,
+        url: "/"
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || result.success === false) {
+      throw new Error(result.message || "Notification sending failed.");
+    }
+
+    status.textContent = result.message || "Notification request completed.";
+  } catch (error) {
+    status.textContent = "Send failed: " + error.message;
+  }
+}
+window.sendBroadcastNotification = sendBroadcastNotification;
   if (auth.currentUser?.uid !== ADMIN_UID) {
     alert("Admin login required.");
     return;
