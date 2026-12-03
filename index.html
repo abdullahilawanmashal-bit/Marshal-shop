@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101010">
 <meta name="description" content="MARSHAL SHOP - Shopping Made Easy">
+<link rel="manifest" href="/manifest.json">
 <title>MARSHAL SHOP</title>
 
 <style>
@@ -32,13 +34,28 @@ header{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:12px;
+  gap:8px;
   position:sticky;
   top:0;
   z-index:100;
   border-bottom:2px solid var(--gold);
 }
 .logo{font-size:21px;font-weight:900;color:var(--gold)}
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.install-button{
+  background:#23864b;
+  color:white;
+  border:0;
+  border-radius:7px;
+  padding:8px 10px;
+  font-size:12px;
+  font-weight:bold;
+  white-space:nowrap;
+}
 .cart-button,.secondary-btn{
   background:var(--gold);
   color:var(--black);
@@ -153,6 +170,11 @@ footer{
 }
 footer strong{color:var(--gold)}
 .status{font-size:13px;margin-top:8px;overflow-wrap:anywhere}
+@media(max-width:380px){
+  .logo{font-size:17px}
+  .install-button{padding:7px 8px;font-size:11px}
+  .cart-button{padding:8px 9px;font-size:12px}
+}
 @media(min-width:700px){
   .product-grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
   .product-card img{height:190px}
@@ -163,9 +185,16 @@ footer strong{color:var(--gold)}
 <body>
 <header>
   <div class="logo">MARSHAL SHOP</div>
-  <button class="cart-button" onclick="showSection('cartSection')">
-    🛒 CART (<span id="cartCount">0</span>)
-  </button>
+
+  <div class="header-actions">
+    <button class="install-button" onclick="installApp()">
+      ⬇ INSTALL
+    </button>
+
+    <button class="cart-button" onclick="showSection('cartSection')">
+      🛒 CART (<span id="cartCount">0</span>)
+    </button>
+  </div>
 </header>
 
 <section class="hero">
@@ -215,8 +244,8 @@ footer strong{color:var(--gold)}
     <p>Loading products...</p>
   </div>
   <p id="productLoadStatus" class="status"></p>
-  </section>
-  <section class="section" id="cartSection">
+    </section>
+    <section class="section" id="cartSection">
   <h2 class="section-title">🛒 Your Shopping Cart</h2>
   <div id="cartItems">
     <p>Your cart is empty.</p>
@@ -372,8 +401,10 @@ footer strong{color:var(--gold)}
   <strong>MARSHAL SHOP</strong>
   <p>Shopping Made Easy</p>
   <p>Quality • Value • Trust</p>
-        </footer>
-        <script type="module">
+</footer>
+
+<script type="module">
+  
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
 import {
@@ -600,15 +631,14 @@ function checkoutWhatsApp() {
     "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(message),
     "_blank"
   );
-}
-
+  }
+  
 async function adminLoginNow() {
   status("adminLoginStatus", "Logging in...");
   try {
     const email = $("adminEmail").value.trim();
     const password = $("adminPassword").value;
     const result = await signInWithEmailAndPassword(auth, email, password);
-
     if (result.user.uid !== ADMIN_UID) {
       await signOut(auth);
       throw new Error("This account is not the shop administrator.");
@@ -625,7 +655,6 @@ async function adminLogout() {
 
 onAuthStateChanged(auth, user => {
   currentUser = user;
-
   const isAdmin = user?.uid === ADMIN_UID;
   $("adminLogin")?.classList.toggle("hidden", isAdmin);
   $("adminDashboard")?.classList.toggle("hidden", !isAdmin);
@@ -788,7 +817,8 @@ window.saveGift = saveGift;
 
 loadProducts();
 loadSettings();
-          // =====================================
+
+// =====================================
 // CUSTOMER LIVE CHAT
 // =====================================
 
@@ -814,7 +844,6 @@ async function loadCustomerChat() {
     }, { merge: true });
 
     if (customerChatUnsubscribe) customerChatUnsubscribe();
-
     customerChatUnsubscribe = onSnapshot(
       query(collection(db, "chats", user.uid, "messages"), orderBy("createdAt", "asc")),
       snapshot => {
@@ -850,7 +879,6 @@ async function sendCustomerMessage() {
 
     let image = "";
     if (file) image = await uploadImage(file);
-
     const chatRef = doc(db, "chats", user.uid);
 
     await setDoc(chatRef, {
@@ -956,7 +984,6 @@ async function openAdminChat(uid) {
   if (auth.currentUser?.uid !== ADMIN_UID) return;
 
   activeAdminChat = uid;
-
   const box = $("adminChatList");
   box.innerHTML = `
     <h3>Customer conversation</h3>
@@ -1029,8 +1056,8 @@ async function sendAdminReply() {
   } catch (error) {
     status("adminReplyStatus", error.message);
   }
-}
-
+  }
+  
 // =====================================
 // PUSH NOTIFICATIONS
 // =====================================
@@ -1054,7 +1081,6 @@ async function enableNotifications() {
     }
 
     const permission = await Notification.requestPermission();
-
     if (permission !== "granted") {
       throw new Error("Notification permission was not granted.");
     }
@@ -1155,6 +1181,35 @@ window.openAdminChat = openAdminChat;
 window.sendAdminReply = sendAdminReply;
 window.enableNotifications = enableNotifications;
 window.sendBroadcastNotification = sendBroadcastNotification;
+
+// =====================================
+// INSTALL APP BUTTON
+// =====================================
+
+let deferredInstallPrompt = null;
+
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+});
+
+async function installApp() {
+  if (!deferredInstallPrompt) {
+    alert("If installation is available, open Chrome menu and choose Install app or Add to Home screen.");
+    return;
+  }
+
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+}
+
+window.installApp = installApp;
+
+window.addEventListener("appinstalled", () => {
+  const button = document.querySelector(".install-button");
+  if (button) button.textContent = "✓ INSTALLED";
+});
 
 </script>
 </body>
