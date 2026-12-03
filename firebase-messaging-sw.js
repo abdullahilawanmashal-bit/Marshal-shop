@@ -1,6 +1,5 @@
-
-importScripts("https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js");
-importScripts("https://www.gstatic.com/firebasejs/13.4.0/firebase-messaging-compat.js");
+importScripts("https://www.gstatic.com/firebasejs/11.0.2/firebase-app-compat.js");
+importScripts("https://www.gstatic.com/firebasejs/11.0.2/firebase-messaging-compat.js");
 
 firebase.initializeApp({
   apiKey: "AIzaSyC9IFnV0q0LSU4AQcWJPtJj9p1hYUnCD_0",
@@ -14,13 +13,11 @@ firebase.initializeApp({
 const messaging = firebase.messaging();
 
 messaging.onBackgroundMessage((payload) => {
-  const title =
-    payload.notification?.title || "MARSHAL SHOP";
+  const title = payload.notification?.title || "MARSHAL SHOP";
 
   const options = {
-    body:
-      payload.notification?.body ||
-      "You have a new update from MARSHAL SHOP.",
+    body: payload.notification?.body ||
+      "Akwai sabon bayani daga MARSHAL SHOP.",
     icon: "/icon-192.png",
     badge: "/icon-192.png",
     data: {
@@ -34,9 +31,10 @@ messaging.onBackgroundMessage((payload) => {
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
 
-  const url = event.notification.data?.url || "/";
+  const url = new URL(
+    event.notification.data?.url || "/",
+    self.location.origin
+  ).href;
 
-  event.waitUntil(
-    clients.openWindow(url)
-  );
+  event.waitUntil(clients.openWindow(url));
 });
