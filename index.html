@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101010">
 <meta name="description" content="MARSHAL SHOP - Shopping Made Easy">
-<link rel="manifest" href="manifest.json">
 <title>MARSHAL SHOP</title>
 
 <style>
@@ -15,209 +13,278 @@
   --gold:#d5ad55;
   --cream:#f7f1e5;
   --white:#ffffff;
-  --gray:#777;
-  --green:#168b50;
-  --red:#d93636;
+  --muted:#aaa;
+  --red:#c94343;
+  --green:#23864b;
 }
-* {box-sizing:border-box;margin:0;padding:0}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
 body {
-  font-family:Arial,sans-serif;
   background:var(--cream);
   color:var(--black);
+  font-family:Arial, sans-serif;
+  line-height:1.5;
 }
+
+button,input,select,textarea {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
 header {
   background:var(--black);
-  color:white;
-  padding:17px 5%;
+  color:var(--cream);
+  padding:15px 5%;
   display:flex;
   align-items:center;
   justify-content:space-between;
+  gap:12px;
   position:sticky;
   top:0;
-  z-index:20;
+  z-index:100;
   border-bottom:2px solid var(--gold);
 }
+
 .logo {
-  color:var(--gold);
-  font-size:23px;
+  font-size:21px;
   font-weight:900;
   letter-spacing:1px;
+  color:var(--gold);
 }
+
 .cart-button {
   background:var(--gold);
-  color:#111;
+  color:var(--black);
   border:0;
-  padding:11px 15px;
   border-radius:8px;
+  padding:10px 15px;
   font-weight:bold;
-  cursor:pointer;
 }
+
 .hero {
-  background:linear-gradient(135deg,#101010,#292319);
-  color:white;
-  padding:55px 7%;
+  background:linear-gradient(135deg,#101010,#302719);
+  color:var(--cream);
   text-align:center;
+  padding:55px 18px;
 }
+
 .hero h1 {
   color:var(--gold);
-  font-size:clamp(30px,6vw,48px);
-  margin-bottom:13px;
+  font-size:clamp(28px,6vw,42px);
+  margin-bottom:10px;
 }
+
 .hero p {
   color:#eee;
-  font-size:16px;
-  line-height:1.6;
+  margin-bottom:20px;
 }
-.hero-tag {
-  display:inline-block;
-  margin-top:20px;
-  padding:10px 18px;
-  border:1px solid var(--gold);
-  color:var(--gold);
-  border-radius:30px;
+
+.gold-line {
+  width:75px;
+  height:4px;
+  background:var(--gold);
+  margin:15px auto;
+  border-radius:5px;
 }
-main {
-  width:94%;
-  max-width:1150px;
-  margin:25px auto;
+
+.section {
+  padding:25px 5%;
 }
+
 .section-title {
   font-size:23px;
-  margin:25px 0 15px;
+  margin-bottom:16px;
+  color:var(--black);
 }
-.panel {
-  background:white;
-  padding:18px;
-  border-radius:13px;
-  margin:18px 0;
-  box-shadow:0 3px 14px #0000000d;
-}
-.notice-card {
-  border-left:5px solid var(--gold);
-}
-.notice-card h3 {
-  margin-bottom:8px;
-}
-.offer-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:13px;
-}
-.offer-card {
+
+.notice {
   background:var(--black);
-  color:white;
-  padding:20px;
-  border-radius:13px;
-  border:1px solid var(--gold);
+  color:var(--cream);
+  border-left:5px solid var(--gold);
+  border-radius:10px;
+  padding:15px;
+  margin-bottom:15px;
 }
+
+.offer-card {
+  background:linear-gradient(120deg,#211b10,#55401d);
+  color:white;
+  border:1px solid var(--gold);
+  border-radius:12px;
+  padding:18px;
+  margin-bottom:15px;
+}
+
 .offer-card h3 {
   color:var(--gold);
-  margin-bottom:8px;
+  margin-bottom:5px;
 }
+
 .search-box {
   width:100%;
-  padding:14px;
-  border:1px solid #ddd;
+  padding:13px;
+  border:1px solid #d3c8b5;
   border-radius:9px;
-  font-size:16px;
-  margin:10px 0 15px;
-  outline:none;
+  background:white;
+  margin-bottom:15px;
+  outline-color:var(--gold);
 }
-.search-box:focus {
-  border-color:var(--gold);
-}
+
 .categories {
   display:flex;
   gap:9px;
   overflow-x:auto;
   padding:5px 0 15px;
 }
+
 .category-btn {
   flex-shrink:0;
-  padding:10px 17px;
   border:1px solid var(--gold);
   background:white;
-  border-radius:25px;
-  cursor:pointer;
-  font-weight:bold;
+  color:var(--black);
+  border-radius:20px;
+  padding:8px 15px;
 }
+
 .category-btn.active {
   background:var(--black);
   color:var(--gold);
 }
+
 .product-grid {
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
-  gap:15px;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:14px;
 }
+
 .product-card {
   background:white;
-  border-radius:13px;
+  border:1px solid #e5dccb;
+  border-radius:12px;
   overflow:hidden;
-  box-shadow:0 3px 12px #00000012;
-  border:1px solid #eee;
+  box-shadow:0 3px 12px #00000010;
 }
+
 .product-card img {
   width:100%;
   height:155px;
   object-fit:cover;
   background:#eee;
 }
+
 .product-info {
-  padding:12px;
+  padding:11px;
 }
+
 .product-info h3 {
   font-size:15px;
-  margin-bottom:7px;
+  margin-bottom:5px;
 }
+
 .product-price {
-  color:#9a711f;
-  font-size:17px;
-  font-weight:900;
-  margin-bottom:8px;
+  color:#8a641b;
+  font-weight:bold;
+  margin:7px 0;
 }
-.product-category {
-  color:var(--gray);
-  font-size:12px;
-  margin-bottom:10px;
-}
+
 .primary-btn {
-  width:100%;
-  border:0;
   background:var(--black);
   color:var(--gold);
-  padding:11px;
-  border-radius:7px;
+  border:1px solid var(--gold);
+  border-radius:8px;
+  padding:10px 13px;
   font-weight:bold;
-  cursor:pointer;
 }
-.primary-btn:active,.cart-button:active {
-  transform:scale(.98);
+
+.secondary-btn {
+  background:var(--gold);
+  color:var(--black);
+  border:0;
+  border-radius:8px;
+  padding:10px 13px;
+  font-weight:bold;
 }
-.empty-state {
-  text-align:center;
-  padding:35px 10px;
-  color:var(--gray);
+
+.danger-btn {
+  background:var(--red);
+  color:white;
+  border:0;
+  border-radius:7px;
+  padding:8px 12px;
 }
+
+.full-btn {
+  width:100%;
+}
+
+.cart-item {
+  background:white;
+  padding:12px;
+  border-radius:9px;
+  margin-bottom:10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.form-control {
+  width:100%;
+  padding:12px;
+  border:1px solid #d5cbb9;
+  border-radius:8px;
+  margin:7px 0 13px;
+  background:white;
+}
+
+.panel {
+  background:white;
+  border:1px solid #e5dccb;
+  border-radius:12px;
+  padding:16px;
+  margin-bottom:15px;
+}
+
+.hidden {
+  display:none !important;
+}
+
+.muted {
+  color:#777;
+  font-size:13px;
+}
+
 footer {
   background:var(--black);
-  color:white;
+  color:var(--cream);
   text-align:center;
-  padding:25px 10px;
-  margin-top:40px;
-  border-top:2px solid var(--gold);
+  padding:25px 15px;
+  margin-top:30px;
 }
-footer strong {color:var(--gold)}
-.hidden {display:none!important}
-@media(max-width:400px) {
+
+footer strong {
+  color:var(--gold);
+}
+
+@media(min-width:700px) {
   .product-grid {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:10px;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
   }
-  .product-card img {height:135px}
-  .product-info {padding:9px}
+
+  .product-card img {
+    height:190px;
+  }
 }
-</style>
+  </style>
 </head>
 
 <body>
@@ -231,179 +298,248 @@ footer strong {color:var(--gold)}
 
 <section class="hero">
   <h1>Shopping Made Easy</h1>
+  <div class="gold-line"></div>
   <p>Quality • Value • Trust</p>
-  <div class="hero-tag">WELCOME TO MARSHAL SHOP</div>
+  <button class="secondary-btn" onclick="showSection('productsSection')">
+    SHOP NOW
+  </button>
 </section>
 
 <main>
 
-  <section class="panel notice-card" id="noticeSection">
-    <h3>📢 SHOP ANNOUNCEMENT</h3>
+<section class="section">
+  <div class="notice" id="noticeCard">
+    <strong>📢 MARSHAL SHOP NOTICE</strong>
     <p id="noticeText">Welcome to MARSHAL SHOP!</p>
-  </section>
-
-  <section class="offer-grid">
-    <div class="offer-card">
-      <h3>🏷️ SPECIAL DISCOUNTS</h3>
-      <p id="discountText">Enjoy special offers on selected products.</p>
-    </div>
-    <div class="offer-card">
-      <h3>🎁 MARSHAL REWARDS</h3>
-      <p id="giftText">Shop with us and enjoy special gifts!</p>
-    </div>
-  </section>
-
-  <section id="shopSection">
-    <h2 class="section-title">🛍️ Our Products</h2>
-    <input
-      class="search-box"
-      id="searchInput"
-      type="search"
-      placeholder="Search products..."
-    >
-
-    <div class="categories">
-      <button class="category-btn active" data-category="All">All</button>
-      <button class="category-btn" data-category="Fashion">Fashion</button>
-      <button class="category-btn" data-category="Shoes">Shoes</button>
-      <button class="category-btn" data-category="Bags">Bags</button>
-      <button class="category-btn" data-category="Phones">Phones</button>
-      <button class="category-btn" data-category="Electronics">Electronics</button>
-      <button class="category-btn" data-category="Others">Others</button>
-    </div>
-
-    <div class="product-grid" id="productsGrid">
-      <div class="empty-state">Loading products...</div>
-    </div>
-  </section>
-</main>
-<!-- SHOPPING CART -->
-<section id="cartSection" class="panel hidden" style="width:94%;max-width:1150px;margin:25px auto">
-  <h2 class="section-title">🛒 Your Shopping Cart</h2>
-  <div id="cartItems">
-    <div class="empty-state">Your cart is empty.</div>
   </div>
-  <h3 style="margin:15px 0">Total: ₦<span id="cartTotal">0</span></h3>
-  <button class="primary-btn" onclick="checkoutWhatsApp()">
+
+  <div class="offer-card" id="discountCard">
+    <h3>🎉 SPECIAL DISCOUNT</h3>
+    <p id="discountText">Enjoy special offers when shopping with us.</p>
+  </div>
+
+  <div class="offer-card">
+    <h3>🎁 MARSHAL REWARDS</h3>
+    <p id="giftText">Enjoy discounts and gifts when shopping with us.</p>
+  </div>
+</section>
+
+<section class="section" id="productsSection">
+  <h2 class="section-title">🛍️ Our Products</h2>
+
+  <input
+    class="search-box"
+    id="searchInput"
+    type="search"
+    placeholder="Search for products..."
+    oninput="searchProducts()"
+  >
+
+  <div class="categories">
+    <button class="category-btn active" onclick="chooseCategory('All',this)">All</button>
+    <button class="category-btn" onclick="chooseCategory('Fashion',this)">Fashion</button>
+    <button class="category-btn" onclick="chooseCategory('Shoes',this)">Shoes</button>
+    <button class="category-btn" onclick="chooseCategory('Bags',this)">Bags</button>
+    <button class="category-btn" onclick="chooseCategory('Phones',this)">Phones</button>
+    <button class="category-btn" onclick="chooseCategory('Electronics',this)">Electronics</button>
+    <button class="category-btn" onclick="chooseCategory('Others',this)">Others</button>
+  </div>
+
+  <div class="product-grid" id="productGrid">
+    <p>Loading products...</p>
+  </div>
+</section>
+
+<section class="section" id="cartSection">
+  <h2 class="section-title">🛒 Your Shopping Cart</h2>
+
+  <div id="cartItems">
+    <p>Your cart is empty.</p>
+  </div>
+
+  <h3 id="cartTotal">Total: ₦0</h3>
+
+  <button class="secondary-btn full-btn" onclick="checkoutWhatsApp()">
     ORDER ON WHATSAPP
   </button>
-  <button class="category-btn" onclick="showSection('shopSection')" style="margin-top:10px">
-    CONTINUE SHOPPING
-  </button>
 </section>
 
-<!-- CUSTOMER LIVE CHAT -->
-<section class="panel" id="chatSection" style="width:94%;max-width:1150px;margin:25px auto">
+<section class="section">
   <h2 class="section-title">💬 Customer Live Chat</h2>
-  <p style="margin-bottom:15px">Send a message to MARSHAL SHOP.</p>
 
-  <input class="search-box" id="customerName" placeholder="Your name">
+  <div class="panel">
+    <p>Send a message to MARSHAL SHOP.</p>
 
-  <div id="chatMessages" style="min-height:100px;max-height:300px;overflow-y:auto;background:#f7f1e5;padding:12px;border-radius:9px;margin-bottom:12px">
-    <p class="empty-state">Your messages will appear here.</p>
+    <input
+      class="form-control"
+      id="customerName"
+      placeholder="Your name"
+      maxlength="60"
+    >
+
+    <textarea
+      class="form-control"
+      id="customerMessage"
+      placeholder="Write your message..."
+      rows="3"
+      maxlength="1500"
+    ></textarea>
+
+    <label for="chatImage">Attach an image (optional)</label>
+    <input
+      class="form-control"
+      id="chatImage"
+      type="file"
+      accept="image/*"
+    >
+
+    <button class="primary-btn full-btn" onclick="sendCustomerMessage()">
+      SEND MESSAGE
+    </button>
+
+    <div id="chatMessages"></div>
   </div>
-
-  <textarea
-    class="search-box"
-    id="chatMessage"
-    rows="3"
-    placeholder="Write your message..."
-  ></textarea>
-
-  <label style="display:block;margin:10px 0">
-    📷 Attach an image (optional)
-    <input type="file" id="chatImage" accept="image/*" style="display:block;margin-top:8px">
-  </label>
-
-  <button class="primary-btn" id="sendChatButton" onclick="sendChatMessage()">
-    SEND MESSAGE
-  </button>
-  <p id="chatStatus" style="margin-top:10px;color:#777"></p>
 </section>
 
-<!-- NOTIFICATION SECTION -->
-<section class="panel" id="notificationSection" style="width:94%;max-width:1150px;margin:25px auto">
+<section class="section">
   <h2 class="section-title">🔔 MARSHAL SHOP ALERTS</h2>
-  <p>Enable notifications to receive shop updates.</p>
-  <button class="primary-btn" id="enableNotifications" style="margin-top:15px">
-    ENABLE NOTIFICATIONS
-  </button>
-  <p id="notificationStatus" style="margin-top:10px;color:#777"></p>
-</section>
 
-<!-- ADMIN LOGIN -->
-<section class="panel" id="adminSection" style="width:94%;max-width:1150px;margin:25px auto">
-  <h2 class="section-title">🔐 Admin Login</h2>
-  <input class="search-box" id="adminEmail" type="email" placeholder="Admin email">
-  <input class="search-box" id="adminPassword" type="password" placeholder="Password">
-  <button class="primary-btn" onclick="adminLogin()">LOGIN</button>
-  <p id="adminStatus" style="margin-top:10px;color:#777"></p>
-
-  <div id="adminDashboard" class="hidden">
-    <h2 class="section-title">⚙️ Admin Dashboard</h2>
-    <button class="category-btn" onclick="adminLogout()">LOG OUT</button>
-
-    <h3 style="margin:20px 0 10px">➕ Add New Product</h3>
-    <input class="search-box" id="productName" placeholder="Product name">
-    <input class="search-box" id="productPrice" type="number" min="1" placeholder="Product price">
-
-    <select class="search-box" id="productCategory">
-      <option value="">Choose category</option>
-      <option value="Fashion">Fashion</option>
-      <option value="Shoes">Shoes</option>
-      <option value="Bags">Bags</option>
-      <option value="Phones">Phones</option>
-      <option value="Electronics">Electronics</option>
-      <option value="Others">Others</option>
-    </select>
-
-    <textarea class="search-box" id="productDescription" rows="3" placeholder="Product description"></textarea>
-    <input class="search-box" id="productImage" type="file" accept="image/*">
-    <button class="primary-btn" onclick="addProduct()">UPLOAD PRODUCT</button>
-    <p id="productStatus" style="margin-top:10px"></p>
-
-    <h3 style="margin:25px 0 10px">📢 Shop Notice</h3>
-    <input class="search-box" id="newNotice" placeholder="Write shop notice">
-    <button class="primary-btn" onclick="saveShopSetting('notice')">UPDATE NOTICE</button>
-
-    <h3 style="margin:25px 0 10px">🏷️ Discount Offer</h3>
-    <input class="search-box" id="newDiscount" placeholder="Write discount offer">
-    <button class="primary-btn" onclick="saveShopSetting('discount')">UPDATE DISCOUNT</button>
-
-    <h3 style="margin:25px 0 10px">🎁 Gift / Rewards</h3>
-    <input class="search-box" id="newGift" placeholder="Write gift or rewards">
-    <button class="primary-btn" onclick="saveShopSetting('gift')">UPDATE GIFT</button>
-
-    <h3 style="margin:25px 0 10px">🔔 Send Notification</h3>
-    <input class="search-box" id="notificationTitle" placeholder="Notification title">
-    <textarea class="search-box" id="notificationBody" rows="3" placeholder="Notification message"></textarea>
-    <button class="primary-btn" onclick="sendShopNotification()">SEND NOTIFICATION</button>
-    <p id="adminNotificationStatus"></p>
-
-    <h3 style="margin:25px 0 10px">💬 Customer Messages</h3>
-    <div id="adminChats"></div>
+  <div class="panel">
+    <p>Enable notifications to receive shop updates.</p>
+    <button class="primary-btn full-btn" onclick="enableNotifications()">
+      ENABLE NOTIFICATIONS
+    </button>
+    <p class="muted" id="notificationStatus"></p>
   </div>
 </section>
+
+<section class="section" id="adminSection">
+  <h2 class="section-title">🔐 ADMIN PANEL</h2>
+
+  <div class="panel" id="adminLogin">
+    <h3>Admin Login</h3>
+
+    <input
+      class="form-control"
+      id="adminEmail"
+      type="email"
+      placeholder="Admin email"
+    >
+
+    <input
+      class="form-control"
+      id="adminPassword"
+      type="password"
+      placeholder="Password"
+    >
+
+    <button class="primary-btn full-btn" onclick="adminLoginNow()">
+      LOGIN
+    </button>
+
+    <p id="loginStatus" class="muted"></p>
+  </div>
+
+  <div class="hidden" id="adminDashboard">
+
+    <div class="panel">
+      <h3>➕ Add New Product</h3>
+
+      <input class="form-control" id="productName" placeholder="Product name">
+
+      <input class="form-control" id="productPrice" type="number" min="1" placeholder="Product price">
+
+      <select class="form-control" id="productCategory">
+        <option value="">Choose category</option>
+        <option>Fashion</option>
+        <option>Shoes</option>
+        <option>Bags</option>
+        <option>Phones</option>
+        <option>Electronics</option>
+        <option>Others</option>
+      </select>
+
+      <label for="productImage">Choose product image</label>
+      <input class="form-control" id="productImage" type="file" accept="image/*">
+
+      <button class="secondary-btn full-btn" onclick="addProduct()">
+        ADD PRODUCT
+      </button>
+
+      <p id="productStatus" class="muted"></p>
+    </div>
+
+    <div class="panel">
+      <h3>📢 Shop Notice</h3>
+      <textarea class="form-control" id="adminNotice" placeholder="Write shop notice"></textarea>
+      <button class="primary-btn full-btn" onclick="saveNotice()">SAVE NOTICE</button>
+    </div>
+
+    <div class="panel">
+      <h3>🎉 Discount Offer</h3>
+      <textarea class="form-control" id="adminDiscount" placeholder="Write discount offer"></textarea>
+      <button class="primary-btn full-btn" onclick="saveDiscount()">SAVE DISCOUNT</button>
+    </div>
+
+    <div class="panel">
+      <h3>🎁 Gift / Rewards</h3>
+      <textarea class="form-control" id="adminGift" placeholder="Write gift or rewards message"></textarea>
+      <button class="primary-btn full-btn" onclick="saveGift()">SAVE GIFT</button>
+    </div>
+
+    <div class="panel">
+      <h3>🔔 Send Notifications</h3>
+      <input class="form-control" id="notificationTitle" placeholder="Notification title">
+      <textarea class="form-control" id="notificationMessage" placeholder="Notification message"></textarea>
+      <button class="primary-btn full-btn" onclick="sendBroadcastNotification()">SEND NOTIFICATION</button>
+      <p id="broadcastStatus" class="muted"></p>
+    </div>
+
+    <div class="panel">
+      <h3>👥 Customer Management</h3>
+      <div id="customerList">Customer list will appear here.</div>
+    </div>
+
+    <div class="panel">
+      <h3>💬 Customer Messages</h3>
+      <div id="adminChats">Customer messages will appear here.</div>
+    </div>
+
+    <button class="danger-btn full-btn" onclick="adminLogout()">
+      LOG OUT
+    </button>
+  </div>
+</section>
+
+</main>
 
 <footer>
   <strong>MARSHAL SHOP</strong>
-  <p style="margin-top:8px">Quality • Value • Trust</p>
-  <p style="margin-top:8px">Shopping Made Easy</p>
+  <p>Shopping Made Easy</p>
+  <p>Quality • Value • Trust</p>
 </footer>
-</body>
-  </html>
-  
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
 import {
-  getAuth, signInWithEmailAndPassword, signInAnonymously,
-  onAuthStateChanged, signOut
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
 import {
-  getFirestore, collection, getDocs, addDoc, deleteDoc,
-  doc, setDoc, getDoc, onSnapshot, serverTimestamp,
-  query, orderBy
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+  getFirestore,
+  collection,
+  addDoc,
+  deleteDoc,
+  doc,
+  onSnapshot,
+  setDoc,
+  getDocs,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyC9IFnV0q0LSU4AQcWJPtJj9p1hYUnCD_0",
@@ -419,617 +555,756 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const API_URL = "https://marshal-shop.onrender.com";
 const ADMIN_UID = "EcWOngttGJMFS0Bc8sTVbggV4BC3";
-const WHATSAPP_NUMBER = "2348022816939";
 const CLOUDINARY_CLOUD = "jeh7ddut";
 const CLOUDINARY_PRESET = "marshal001_chat_images";
+const WHATSAPP_NUMBER = "2348022816939";
+const API_URL = "https://marshal-shop.onrender.com";
 
 let products = [];
 let cart = [];
 let selectedCategory = "All";
 let currentUser = null;
-let customerChatUnsubscribe = null;
+let productUnsubscribe = null;
 
-const $ = id => document.getElementById(id);
+const money = value =>
+  "₦" + Number(value || 0).toLocaleString("en-NG");
 
-function safeText(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;",
-    '"':"&quot;", "'":"&#39;"
-  })[char]);
+function showSection(id) {
+  document.getElementById(id)?.scrollIntoView({
+    behavior: "smooth"
+  });
 }
+window.showSection = showSection;
 
-function money(value) {
-  return Number(value || 0).toLocaleString("en-NG");
+function chooseCategory(category, button) {
+  selectedCategory = category;
+
+  document.querySelectorAll(".category-btn").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  renderProducts();
 }
+window.chooseCategory = chooseCategory;
 
-window.showSection = function(id) {
-  const element = $(id);
-  if (element) element.scrollIntoView({behavior:"smooth"});
-};
-
-async function loadProducts() {
-  const grid = $("productsGrid");
-  grid.innerHTML = '<div class="empty-state">Loading products...</div>';
-
-  try {
-    const response = await fetch(`${API_URL}/api/products`);
-    if (!response.ok) throw new Error("Products API error");
-
-    const result = await response.json();
-    if (!result.success) throw new Error("Could not load products");
-
-    products = Array.isArray(result.products) ? result.products : [];
-    renderProducts();
-  } catch (error) {
-    console.error(error);
-    grid.innerHTML = '<div class="empty-state">Unable to load products. Please refresh.</div>';
-  }
+function searchProducts() {
+  renderProducts();
 }
+window.searchProducts = searchProducts;
 
 function renderProducts() {
-  const search = ($("searchInput").value || "").toLowerCase();
+  const grid = document.getElementById("productGrid");
+  const search = (
+    document.getElementById("searchInput").value || ""
+  ).toLowerCase();
 
   const filtered = products.filter(product => {
-    const matchesCategory = selectedCategory === "All" ||
-      product.category === selectedCategory;
-    const matchesSearch = `${product.name} ${product.description || ""}`
-      .toLowerCase().includes(search);
-    return matchesCategory && matchesSearch;
+    const name = String(product.name || product.title || "").toLowerCase();
+    const category = String(product.category || "Others");
+
+    const matchesSearch = name.includes(search);
+    const matchesCategory =
+      selectedCategory === "All" ||
+      category.toLowerCase() === selectedCategory.toLowerCase();
+
+    return matchesSearch && matchesCategory;
   });
 
   if (!filtered.length) {
-    $("productsGrid").innerHTML =
-      '<div class="empty-state">No products found.</div>';
+    grid.innerHTML = "<p>No products found.</p>";
     return;
   }
 
-  $("productsGrid").innerHTML = filtered.map(product => `
-    <article class="product-card">
-      <img src="${safeText(product.image)}"
-           alt="${safeText(product.name)}"
-           loading="lazy">
-      <div class="product-info">
-        <h3>${safeText(product.name)}</h3>
-        <div class="product-price">₦${money(product.price)}</div>
-        <div class="product-category">${safeText(product.category)}</div>
-        <button class="primary-btn" onclick="addToCart('${safeText(product.id)}')">
-          ADD TO CART
-        </button>
+  grid.innerHTML = filtered.map(product => {
+    const name = product.name || product.title || "Product";
+    const image = product.image || product.imageUrl || "";
+    const price = Number(product.price || 0);
+
+    return `
+      <article class="product-card">
+        <img
+          src="${escapeHTML(image)}"
+          alt="${escapeHTML(name)}"
+          onerror="this.style.display='none'"
+        >
+        <div class="product-info">
+          <h3>${escapeHTML(name)}</h3>
+          <p class="muted">${escapeHTML(product.category || "Others")}</p>
+          <p class="product-price">${money(price)}</p>
+          <button class="primary-btn full-btn"
+            onclick="addToCart('${product.id}')">
+            ADD TO CART
+          </button>
+          ${currentUser?.uid === ADMIN_UID ? `
+            <button class="danger-btn full-btn"
+              style="margin-top:7px"
+              onclick="removeProduct('${product.id}')">
+              DELETE PRODUCT
+            </button>` : ""}
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+
+function listenForProducts() {
+  if (productUnsubscribe) productUnsubscribe();
+
+  productUnsubscribe = onSnapshot(
+    collection(db, "products"),
+    snapshot => {
+      products = snapshot.docs.map(item => ({
+        id: item.id,
+        ...item.data()
+      }));
+      renderProducts();
+    },
+    error => {
+      document.getElementById("productGrid").innerHTML =
+        "<p>Unable to load products. Please refresh the page.</p>";
+      console.error("Products error:", error);
+    }
+  );
+}
+
+function addToCart(productId) {
+  const product = products.find(item => item.id === productId);
+  if (!product) return;
+
+  const existing = cart.find(item => item.id === productId);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({
+      id: product.id,
+      name: product.name || product.title || "Product",
+      price: Number(product.price || 0),
+      quantity: 1
+    });
+  }
+
+  renderCart();
+}
+window.addToCart = addToCart;
+
+function renderCart() {
+  const container = document.getElementById("cartItems");
+  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const total = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity, 0
+  );
+
+  document.getElementById("cartCount").textContent = count;
+  document.getElementById("cartTotal").textContent =
+    "Total: " + money(total);
+
+  if (!cart.length) {
+    container.innerHTML = "<p>Your cart is empty.</p>";
+    return;
+  }
+
+  container.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div>
+        <strong>${escapeHTML(item.name)}</strong>
+        <p>${money(item.price)} × ${item.quantity}</p>
       </div>
-    </article>
+      <div>
+        <button class="primary-btn"
+          onclick="changeQuantity('${item.id}',-1)">−</button>
+        <button class="primary-btn"
+          onclick="changeQuantity('${item.id}',1)">+</button>
+      </div>
+    </div>
   `).join("");
 }
 
-document.querySelectorAll(".category-btn[data-category]").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".category-btn[data-category]")
-      .forEach(item => item.classList.remove("active"));
-    button.classList.add("active");
-    selectedCategory = button.dataset.category;
-    renderProducts();
-  });
-});
-
-$("searchInput").addEventListener("input", renderProducts);
-
-window.addToCart = function(id) {
-  const product = products.find(item => item.id === id);
-  if (!product) return;
-
-  const existing = cart.find(item => item.id === id);
-  if (existing) existing.quantity++;
-  else cart.push({...product, quantity:1});
-
-  renderCart();
-};
-
-function renderCart() {
-  $("cartCount").textContent =
-    cart.reduce((sum,item) => sum + item.quantity, 0);
-
-  if (!cart.length) {
-    $("cartItems").innerHTML =
-      '<div class="empty-state">Your cart is empty.</div>';
-  } else {
-    $("cartItems").innerHTML = cart.map(item => `
-      <div style="display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #eee">
-        <div>
-          <strong>${safeText(item.name)}</strong>
-          <p>₦${money(item.price)} × ${item.quantity}</p>
-        </div>
-        <div>
-          <button onclick="changeQuantity('${safeText(item.id)}',-1)">−</button>
-          <strong>${item.quantity}</strong>
-          <button onclick="changeQuantity('${safeText(item.id)}',1)">+</button>
-          <button onclick="removeCartItem('${safeText(item.id)}')">✕</button>
-        </div>
-      </div>
-    `).join("");
-  }
-
-  const total = cart.reduce((sum,item) =>
-    sum + Number(item.price) * item.quantity, 0);
-  $("cartTotal").textContent = money(total);
-}
-
-window.changeQuantity = function(id, amount) {
+function changeQuantity(id, amount) {
   const item = cart.find(product => product.id === id);
   if (!item) return;
+
   item.quantity += amount;
-  if (item.quantity <= 0) cart = cart.filter(product => product.id !== id);
-  renderCart();
-};
 
-window.removeCartItem = function(id) {
-  cart = cart.filter(product => product.id !== id);
-  renderCart();
-};
+  if (item.quantity <= 0) {
+    cart = cart.filter(product => product.id !== id);
+  }
 
-window.checkoutWhatsApp = function() {
+  renderCart();
+}
+window.changeQuantity = changeQuantity;
+
+function checkoutWhatsApp() {
   if (!cart.length) {
     alert("Your cart is empty.");
     return;
   }
 
-  let message = "Hello MARSHAL SHOP! I want to order:\n\n";
-  cart.forEach(item => {
-    message += `${item.name} x${item.quantity} = ₦${money(item.price * item.quantity)}\n`;
-  });
+  const lines = cart.map(item =>
+    `${item.name} x ${item.quantity} = ${money(item.price * item.quantity)}`
+  );
 
-  const total = cart.reduce((sum,item) =>
-    sum + Number(item.price) * item.quantity, 0);
+  const total = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity, 0
+  );
 
-  message += `\nTotal: ₦${money(total)}`;
+  const message =
+    "Hello MARSHAL SHOP, I want to order:\n\n" +
+    lines.join("\n") +
+    "\n\nTotal: " + money(total);
+
   window.open(
-    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
+    "https://wa.me/" + WHATSAPP_NUMBER +
+    "?text=" + encodeURIComponent(message),
     "_blank"
   );
-};
+}
+window.checkoutWhatsApp = checkoutWhatsApp;
 
-async function startCustomerAuth() {
+async function adminLoginNow() {
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const status = document.getElementById("loginStatus");
+
+  status.textContent = "Logging in...";
+
   try {
-    if (!auth.currentUser) await signInAnonymously(auth);
+    const result = await signInWithEmailAndPassword(auth, email, password);
+
+    if (result.user.uid !== ADMIN_UID) {
+      await signOut(auth);
+      status.textContent = "This account is not an administrator.";
+      return;
+    }
+
+    status.textContent = "Login successful.";
   } catch (error) {
-    console.error("Customer login:", error);
+    status.textContent = "Login failed: " + error.message;
   }
 }
+window.adminLoginNow = adminLoginNow;
 
 onAuthStateChanged(auth, user => {
   currentUser = user;
+
+  const isAdmin = user && user.uid === ADMIN_UID;
+
+  document.getElementById("adminLogin").classList.toggle("hidden", !!isAdmin);
+  document.getElementById("adminDashboard").classList.toggle("hidden", !isAdmin);
+
+  renderProducts();
+
+  if (isAdmin) {
+    loadCustomers();
+    loadAdminChats();
+  }
+});
+
+async function adminLogout() {
+  await signOut(auth);
+  document.getElementById("loginStatus").textContent = "Logged out.";
+}
+window.adminLogout = adminLogout;
+
+async function uploadImage(file) {
+  if (!file) return "";
+
+  const form = new FormData();
+  form.append("file", file);
+  form.append("upload_preset", CLOUDINARY_PRESET);
+
+  const response = await fetch(
+    `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`,
+    { method: "POST", body: form }
+  );
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error?.message || "Image upload failed.");
+  }
+
+  return data.secure_url;
+}
+
+async function addProduct() {
+  if (auth.currentUser?.uid !== ADMIN_UID) {
+    alert("Admin login required.");
+    return;
+  }
+
+  const name = document.getElementById("productName").value.trim();
+  const price = Number(document.getElementById("productPrice").value);
+  const category = document.getElementById("productCategory").value;
+  const file = document.getElementById("productImage").files[0];
+  const status = document.getElementById("productStatus");
+
+  if (!name || !price || price <= 0 || !category) {
+    status.textContent = "Enter product name, valid price and category.";
+    return;
+  }
+
+  status.textContent = "Adding product...";
+
+  try {
+    const image = file ? await uploadImage(file) : "";
+
+    await addDoc(collection(db, "products"), {
+      name,
+      price,
+      category,
+      image,
+      createdAt: serverTimestamp()
+    });
+
+    document.getElementById("productName").value = "";
+    document.getElementById("productPrice").value = "";
+    document.getElementById("productCategory").value = "";
+    document.getElementById("productImage").value = "";
+
+    status.textContent = "Product added successfully.";
+  } catch (error) {
+    status.textContent = "Error: " + error.message;
+  }
+}
+window.addProduct = addProduct;
+
+async function removeProduct(id) {
+  if (auth.currentUser?.uid !== ADMIN_UID) return;
+  if (!confirm("Delete this product?")) return;
+
+  try {
+    await deleteDoc(doc(db, "products", id));
+  } catch (error) {
+    alert("Could not delete product: " + error.message);
+  }
+}
+window.removeProduct = removeProduct;
+
+async function saveSetting(id, value, elementId) {
+  if (auth.currentUser?.uid !== ADMIN_UID) return;
+
+  try {
+    await setDoc(doc(db, "shopSettings", id), {
+      text: value,
+      updatedAt: serverTimestamp()
+    });
+
+    document.getElementById(elementId).textContent = value;
+    alert("Saved successfully.");
+  } catch (error) {
+    alert("Save failed: " + error.message);
+  }
+}
+
+async function saveNotice() {
+  const value = document.getElementById("adminNotice").value.trim();
+  if (value) await saveSetting("notice", value, "noticeText");
+}
+window.saveNotice = saveNotice;
+
+async function saveDiscount() {
+  const value = document.getElementById("adminDiscount").value.trim();
+  if (value) await saveSetting("discount", value, "discountText");
+}
+window.saveDiscount = saveDiscount;
+
+async function saveGift() {
+  const value = document.getElementById("adminGift").value.trim();
+  if (value) await saveSetting("gift", value, "giftText");
+}
+window.saveGift = saveGift;
+
+async function loadSettings() {
+  try {
+    const snapshot = await getDocs(collection(db, "shopSettings"));
+
+    snapshot.forEach(item => {
+      const value = item.data().text || "";
+      const id = item.id;
+
+      if (id === "notice") {
+        document.getElementById("noticeText").textContent = value;
+      }
+      if (id === "discount") {
+        document.getElementById("discountText").textContent = value;
+      }
+      if (id === "gift") {
+        document.getElementById("giftText").textContent = value;
+      }
+    });
+  } catch (error) {
+    console.error("Settings error:", error);
+  }
+}
+
+listenForProducts();
+loadSettings();
+renderCart();
+  async function ensureCustomerAuth() {
+  if (auth.currentUser) return auth.currentUser;
+
+  const { signInAnonymously } = await import(
+    "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js"
+  );
+
+  const result = await signInAnonymously(auth);
+  return result.user;
+}
+
+async function sendCustomerMessage() {
+  const name = document.getElementById("customerName").value.trim();
+  const message = document.getElementById("customerMessage").value.trim();
+  const file = document.getElementById("chatImage").files[0];
+
+  if (!name || (!message && !file)) {
+    alert("Enter your name and a message or attach an image.");
+    return;
+  }
+
+  try {
+    const user = await ensureCustomerAuth();
+    let image = "";
+
+    if (file) image = await uploadImage(file);
+
+    const chatRef = doc(db, "chats", user.uid);
+
+    await setDoc(chatRef, {
+      customerId: user.uid,
+      customerName: name,
+      lastMessage: message || "Image attachment",
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+
+    await addDoc(collection(db, "chats", user.uid, "messages"), {
+      sender: "customer",
+      senderId: user.uid,
+      name,
+      message,
+      image,
+      createdAt: serverTimestamp()
+    });
+
+    document.getElementById("customerMessage").value = "";
+    document.getElementById("chatImage").value = "";
+
+    loadCustomerChat();
+    alert("Message sent successfully.");
+  } catch (error) {
+    alert("Message failed: " + error.message);
+  }
+}
+window.sendCustomerMessage = sendCustomerMessage;
+
+let customerChatUnsubscribe = null;
+
+function loadCustomerChat() {
+  const user = auth.currentUser;
+  if (!user || user.uid === ADMIN_UID) return;
+
+  if (customerChatUnsubscribe) customerChatUnsubscribe();
+
+  customerChatUnsubscribe = onSnapshot(
+    collection(db, "chats", user.uid, "messages"),
+    snapshot => {
+      const messages = snapshot.docs
+        .map(item => ({ id: item.id, ...item.data() }))
+        .sort((a, b) =>
+          (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0)
+        );
+
+      document.getElementById("chatMessages").innerHTML =
+        messages.map(item => `
+          <div class="panel">
+            <strong>${escapeHTML(item.sender || "Message")}</strong>
+            <p>${escapeHTML(item.message || "")}</p>
+            ${item.image ? `
+              <img src="${escapeHTML(item.image)}"
+                alt="Chat attachment"
+                style="max-width:100%;max-height:220px;border-radius:8px">
+            ` : ""}
+          </div>
+        `).join("");
+    },
+    error => console.error("Chat loading error:", error)
+  );
+}
+window.loadCustomerChat = loadCustomerChat;
+
+let selectedAdminChat = "";
+
+async function loadCustomers() {
+  if (auth.currentUser?.uid !== ADMIN_UID) return;
+
+  const container = document.getElementById("customerList");
+  container.textContent = "Loading customers...";
+
+  try {
+    const snapshot = await getDocs(collection(db, "chats"));
+
+    if (snapshot.empty) {
+      container.textContent = "No customers yet.";
+      return;
+    }
+
+    container.innerHTML = snapshot.docs.map(item => {
+      const data = item.data();
+
+      return `
+        <div class="cart-item">
+          <div>
+            <strong>${escapeHTML(data.customerName || "Customer")}</strong>
+            <p class="muted">${escapeHTML(item.id)}</p>
+          </div>
+          <button class="primary-btn"
+            onclick="openAdminChat('${item.id}')">
+            VIEW CHAT
+          </button>
+        </div>
+      `;
+    }).join("");
+  } catch (error) {
+    container.textContent = "Could not load customers: " + error.message;
+  }
+}
+window.loadCustomers = loadCustomers;
+
+async function loadAdminChats() {
+  if (auth.currentUser?.uid !== ADMIN_UID) return;
+
+  const container = document.getElementById("adminChats");
+  container.innerHTML = "Choose a customer to view messages.";
+
+  try {
+    const snapshot = await getDocs(collection(db, "chats"));
+
+    if (snapshot.empty) {
+      container.textContent = "No customer messages yet.";
+      return;
+    }
+
+    container.innerHTML = snapshot.docs.map(item => `
+      <div class="cart-item">
+        <strong>${escapeHTML(item.data().customerName || "Customer")}</strong>
+        <button class="primary-btn"
+          onclick="openAdminChat('${item.id}')">
+          OPEN
+        </button>
+      </div>
+    `).join("");
+  } catch (error) {
+    container.textContent = "Could not load chats: " + error.message;
+  }
+}
+window.loadAdminChats = loadAdminChats;
+
+async function openAdminChat(customerId) {
+  if (auth.currentUser?.uid !== ADMIN_UID) return;
+
+  selectedAdminChat = customerId;
+
+  const container = document.getElementById("adminChats");
+  container.innerHTML = `
+    <p><strong>Customer:</strong> ${escapeHTML(customerId)}</p>
+    <div id="adminChatMessages">Loading messages...</div>
+    <textarea id="adminReply"
+      class="form-control"
+      placeholder="Write your reply..."></textarea>
+    <button class="primary-btn full-btn" onclick="sendAdminReply()">
+      SEND REPLY
+    </button>
+    <button class="secondary-btn full-btn"
+      style="margin-top:8px"
+      onclick="loadAdminChats()">
+      BACK TO CHATS
+    </button>
+  `;
+
+  try {
+    const snapshot = await getDocs(
+      collection(db, "chats", customerId, "messages")
+    );
+
+    const messages = snapshot.docs
+      .map(item => item.data())
+      .sort((a, b) =>
+        (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0)
+      );
+
+    document.getElementById("adminChatMessages").innerHTML =
+      messages.map(item => `
+        <div class="panel">
+          <strong>${escapeHTML(item.sender || "Message")}</strong>
+          <p>${escapeHTML(item.message || "")}</p>
+          ${item.image ? `
+            <img src="${escapeHTML(item.image)}"
+              alt="Chat attachment"
+              style="max-width:100%;max-height:220px;border-radius:8px">
+          ` : ""}
+        </div>
+      `).join("") || "No messages yet.";
+  } catch (error) {
+    document.getElementById("adminChatMessages").textContent =
+      "Could not load messages: " + error.message;
+  }
+}
+window.openAdminChat = openAdminChat;
+
+async function sendAdminReply() {
+  if (auth.currentUser?.uid !== ADMIN_UID || !selectedAdminChat) return;
+
+  const message = document.getElementById("adminReply").value.trim();
+  if (!message) {
+    alert("Write a reply first.");
+    return;
+  }
+
+  try {
+    await addDoc(
+      collection(db, "chats", selectedAdminChat, "messages"),
+      {
+        sender: "admin",
+        senderId: auth.currentUser.uid,
+        message,
+        createdAt: serverTimestamp()
+      }
+    );
+
+    await setDoc(doc(db, "chats", selectedAdminChat), {
+      lastMessage: message,
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+
+    await openAdminChat(selectedAdminChat);
+  } catch (error) {
+    alert("Reply failed: " + error.message);
+  }
+}
+window.sendAdminReply = sendAdminReply;
+
+async function enableNotifications() {
+  const status = document.getElementById("notificationStatus");
+
+  try {
+    if (!("Notification" in window) || !("serviceWorker" in navigator)) {
+      status.textContent = "Notifications are not supported in this browser.";
+      return;
+    }
+
+    const { isSupported, getMessaging, getToken } = await import(
+      "https://www.gstatic.com/firebasejs/11.0.2/firebase-messaging.js"
+    );
+
+    if (!(await isSupported())) {
+      status.textContent = "Firebase Messaging is not supported on this browser.";
+      return;
+    }
+
+    const permission = await Notification.requestPermission();
+
+    if (permission !== "granted") {
+      status.textContent = "Notification permission was not granted.";
+      return;
+    }
+
+    const registration = await navigator.serviceWorker.register(
+      "/firebase-messaging-sw.js"
+    );
+
+    const messaging = getMessaging(app);
+
+    const token = await getToken(messaging, {
+      vapidKey: "BLUJXnsJPL-DblA93p7HGwhan80deyba5AJK2NMGwiTDMe0Ui9_bxakejQPKzOVneQSGL5RDX9Af-3nKVSxK4hY",
+      serviceWorkerRegistration: registration
+    });
+
+    if (!token) {
+      status.textContent = "Could not get a notification token.";
+      return;
+    }
+
+    const user = await ensureCustomerAuth();
+
+    const response = await fetch(API_URL + "/api/notifications/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        token,
+        uid: user.uid
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error("Server could not register this device.");
+    }
+
+    status.textContent = "Notifications enabled successfully.";
+  } catch (error) {
+    status.textContent = "Notification error: " + error.message;
+  }
+}
+window.enableNotifications = enableNotifications;
+
+async function sendBroadcastNotification() {
+  if (auth.currentUser?.uid !== ADMIN_UID) {
+    alert("Admin login required.");
+    return;
+  }
+
+  const title = document.getElementById("notificationTitle").value.trim();
+  const message = document.getElementById("notificationMessage").value.trim();
+  const status = document.getElementById("broadcastStatus");
+
+  if (!title || !message) {
+    status.textContent = "Enter notification title and message.";
+    return;
+  }
+
+  status.textContent = "Sending notification...";
+
+  try {
+    const response = await fetch(API_URL + "/api/notifications/send", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        title,
+        message,
+        uid: auth.currentUser.uid
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || result.success === false) {
+      throw new Error(result.message || "Notification sending failed.");
+    }
+
+    status.textContent = "Notification request sent.";
+  } catch (error) {
+    status.textContent = "Send failed: " + error.message;
+  }
+}
+window.sendBroadcastNotification = sendBroadcastNotification;
+
+onAuthStateChanged(auth, user => {
   if (user && user.uid !== ADMIN_UID) {
     loadCustomerChat();
   }
 });
 
-renderCart();
-loadProducts();
-startCustomerAuth();
-
-</script>
-<script type="module">
-import { getApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import {
-  getAuth, signInWithEmailAndPassword, signOut
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {
-  getFirestore, collection, doc, setDoc, addDoc,
-  getDocs, onSnapshot, serverTimestamp, query, orderBy
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
-const app4 = getApp();
-const auth4 = getAuth(app4);
-const db4 = getFirestore(app4);
-
-const ADMIN_UID4 = "EcWOngttGJMFS0Bc8sTVbggV4BC3";
-const API4 = "https://marshal-shop.onrender.com";
-const CLOUD4 = "jeh7ddut";
-const PRESET4 = "marshal001_chat_images";
-
-const el = id => document.getElementById(id);
-
-function status(id, message) {
-  if (el(id)) el(id).textContent = message;
-}
-
-async function uploadImage(file) {
-  if (!file) return "";
-  if (!file.type.startsWith("image/")) {
-    throw new Error("Please select an image.");
-  }
-
-  const data = new FormData();
-  data.append("file", file);
-  data.append("upload_preset", PRESET4);
-
-  const response = await fetch(
-    `https://api.cloudinary.com/v1_1/${CLOUD4}/image/upload`,
-    {method:"POST", body:data}
-  );
-
-  const result = await response.json();
-  if (!response.ok || !result.secure_url) {
-    throw new Error(result.error?.message || "Image upload failed.");
-  }
-  return result.secure_url;
-}
-
-// ADMIN LOGIN
-window.adminLogin = async function() {
-  const email = el("adminEmail").value.trim();
-  const password = el("adminPassword").value;
-
-  if (!email || !password) {
-    status("adminStatus","Enter your email and password.");
-    return;
-  }
-
-  status("adminStatus","Logging in...");
-
-  try {
-    const result = await signInWithEmailAndPassword(auth4,email,password);
-
-    if (result.user.uid !== ADMIN_UID4) {
-      await signOut(auth4);
-      throw new Error("This account is not an authorised admin.");
-    }
-
-    el("adminDashboard").classList.remove("hidden");
-    status("adminStatus","Admin login successful.");
-    loadAdminChats();
-  } catch(error) {
-    status("adminStatus",error.message);
-  }
-};
-
-window.adminLogout = async function() {
-  await signOut(auth4);
-  el("adminDashboard").classList.add("hidden");
-  status("adminStatus","Logged out.");
-};
-
-// ADD PRODUCT
-window.addProduct = async function() {
-  if (auth4.currentUser?.uid !== ADMIN_UID4) {
-    status("productStatus","Admin login required.");
-    return;
-  }
-
-  const name = el("productName").value.trim();
-  const price = Number(el("productPrice").value);
-  const category = el("productCategory").value;
-  const description = el("productDescription").value.trim();
-  const file = el("productImage").files[0];
-
-  if (!name || !price || price <= 0 || !category || !file) {
-    status("productStatus","Complete all product fields and choose an image.");
-    return;
-  }
-
-  status("productStatus","Uploading product...");
-
-  try {
-    const image = await uploadImage(file);
-
-    await addDoc(collection(db4,"products"),{
-      name, price, category, description, image,
-      createdAt:serverTimestamp()
-    });
-
-    status("productStatus","Product uploaded successfully!");
-    el("productName").value = "";
-    el("productPrice").value = "";
-    el("productCategory").value = "";
-    el("productDescription").value = "";
-    el("productImage").value = "";
-
-    await loadProductsForShop();
-  } catch(error) {
-    status("productStatus",error.message);
-  }
-};
-
-async function loadProductsForShop() {
-  const response = await fetch(`${API4}/api/products`);
-  const result = await response.json();
-  if (result.success) {
-    const grid = el("productsGrid");
-    const search = (el("searchInput").value || "").toLowerCase();
-
-    const filtered = result.products.filter(p =>
-      (selectedCategory === "All" || p.category === selectedCategory) &&
-      `${p.name} ${p.description || ""}`.toLowerCase().includes(search)
-    );
-
-    products = result.products;
-    if (typeof renderProducts === "function") renderProducts();
-  }
-}
-
-// SHOP SETTINGS
-window.saveShopSetting = async function(type) {
-  if (auth4.currentUser?.uid !== ADMIN_UID4) {
-    alert("Admin login required.");
-    return;
-  }
-
-  const fields = {
-    notice:["newNotice","noticeText"],
-    discount:["newDiscount","discountText"],
-    gift:["newGift","giftText"]
-  };
-
-  const pair = fields[type];
-  if (!pair) return;
-
-  const value = el(pair[0]).value.trim();
-  if (!value) {
-    alert("Please enter a message.");
-    return;
-  }
-
-  try {
-    await setDoc(doc(db4,"shopSettings",type),{
-      text:value,
-      updatedAt:serverTimestamp()
-    },{merge:true});
-
-    el(pair[1]).textContent = value;
-    el(pair[0]).value = "";
-    alert("Shop setting updated.");
-  } catch(error) {
-    alert(error.message);
-  }
-};
-
-async function loadShopSettings() {
-  for (const type of ["notice","discount","gift"]) {
-    try {
-      const snap = await getDocs(collection(db4,"shopSettings"));
-      const setting = snap.docs.find(item => item.id === type);
-      if (setting) {
-        const target = {
-          notice:"noticeText",
-          discount:"discountText",
-          gift:"giftText"
-        }[type];
-        el(target).textContent = setting.data().text || "";
-      }
-    } catch(error) {
-      console.error("Settings:",error);
-    }
-  }
-}
-
-// CUSTOMER LIVE CHAT
-window.loadCustomerChat = function() {
-  const user = auth4.currentUser;
-  if (!user || user.uid === ADMIN_UID4) return;
-
-  const chatRef = collection(db4,"chats",user.uid,"messages");
-  const chatQuery = query(chatRef,orderBy("createdAt","asc"));
-
-  onSnapshot(chatQuery,snapshot => {
-    const box = el("chatMessages");
-    if (!snapshot.size) {
-      box.innerHTML = '<p class="empty-state">Send your first message.</p>';
-      return;
-    }
-
-    box.innerHTML = snapshot.docs.map(item => {
-      const message = item.data();
-      return `<div style="background:white;padding:10px;border-radius:9px;margin:8px 0">
-        <strong>${message.sender === "admin" ? "MARSHAL SHOP" : "You"}</strong>
-        <p>${escapeChatText(message.text || "")}</p>
-        ${message.image ? `<img src="${safeChatUrl(message.image)}" style="max-width:150px;border-radius:8px;margin-top:8px">` : ""}
-      </div>`;
-    }).join("");
-
-    box.scrollTop = box.scrollHeight;
-  },error => console.error("Chat:",error));
-};
-
-function escapeChatText(value) {
-  return String(value).replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[c]);
-}
-
-function safeChatUrl(value) {
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" ? url.href : "";
-  } catch {
-    return "";
-  }
-}
-
-window.sendChatMessage = async function() {
-  const user = auth4.currentUser;
-  if (!user || user.uid === ADMIN_UID4) {
-    status("chatStatus","Please wait for customer login.");
-    return;
-  }
-
-  const name = el("customerName").value.trim();
-  const message = el("chatMessage").value.trim();
-  const file = el("chatImage").files[0];
-
-  if (!name || (!message && !file)) {
-    status("chatStatus","Enter your name and a message or choose an image.");
-    return;
-  }
-
-  status("chatStatus","Sending message...");
-
-  try {
-    let image = "";
-    if (file) image = await uploadImage(file);
-
-    await setDoc(doc(db4,"chats",user.uid),{
-      customerId:user.uid,
-      customerName:name,
-      updatedAt:serverTimestamp()
-    },{merge:true});
-
-    await addDoc(collection(db4,"chats",user.uid,"messages"),{
-      text:message,
-      image,
-      sender:"customer",
-      senderId:user.uid,
-      createdAt:serverTimestamp()
-    });
-
-    el("chatMessage").value = "";
-    el("chatImage").value = "";
-    status("chatStatus","Message sent.");
-  } catch(error) {
-    status("chatStatus",error.message);
-  }
-};
-
-// ADMIN CUSTOMER MESSAGES
-async function loadProductsForShop() {
-  window.location.reload();
-}
-  if (auth4.currentUser?.uid !== ADMIN_UID4) return;
-
-  try {
-    const snapshot = await getDocs(collection(db4,"chats"));
-    const box = el("adminChats");
-
-    if (!snapshot.size) {
-      box.innerHTML = "<p>No customer messages yet.</p>";
-      return;
-    }
-
-    box.innerHTML = snapshot.docs.map(chat => `
-      <div class="panel">
-        <strong>${escapeChatText(chat.data().customerName || "Customer")}</strong>
-        <p style="font-size:12px;color:#777">${chat.id}</p>
-        <div id="adminMessages_${chat.id}">Loading messages...</div>
-        <textarea class="search-box" id="reply_${chat.id}" placeholder="Write your reply..."></textarea>
-        <button class="primary-btn" onclick="adminReply('${chat.id}')">SEND REPLY</button>
-      </div>
-    `).join("");
-
-    for (const chat of snapshot.docs) {
-      const messages = await getDocs(
-        query(collection(db4,"chats",chat.id,"messages"),orderBy("createdAt","asc"))
-      );
-
-      const target = el(`adminMessages_${chat.id}`);
-      target.innerHTML = messages.docs.map(item => {
-        const m = item.data();
-        return `<p style="padding:8px;background:#f7f1e5;border-radius:7px;margin:5px 0">
-          <b>${m.sender === "admin" ? "You" : "Customer"}:</b>
-          ${escapeChatText(m.text || "")}
-          ${m.image ? `<br><a href="${safeChatUrl(m.image)}" target="_blank">View image</a>` : ""}
-        </p>`;
-      }).join("");
-    }
-  } catch(error) {
-    console.error("Admin chats:",error);
-    status("adminNotificationStatus","Could not load customer chats.");
-  }
-}
-
-window.adminReply = async function(chatId) {
-  if (auth4.currentUser?.uid !== ADMIN_UID4) return;
-
-  const input = el(`reply_${chatId}`);
-  const message = input.value.trim();
-  if (!message) return;
-
-  try {
-    await addDoc(collection(db4,"chats",chatId,"messages"),{
-      text:message,
-      image:"",
-      sender:"admin",
-      senderId:ADMIN_UID4,
-      createdAt:serverTimestamp()
-    });
-
-    await setDoc(doc(db4,"chats",chatId),{
-      updatedAt:serverTimestamp()
-    },{merge:true});
-
-    input.value = "";
-    await loadAdminChats();
-  } catch(error) {
-    alert(error.message);
-  }
-};
-
-// PUSH NOTIFICATIONS
-window.sendShopNotification = async function() {
-  if (auth4.currentUser?.uid !== ADMIN_UID4) {
-    status("adminNotificationStatus","Admin login required.");
-    return;
-  }
-
-  const title = el("notificationTitle").value.trim();
-  const body = el("notificationBody").value.trim();
-
-  if (!title || !body) {
-    status("adminNotificationStatus","Enter notification title and message.");
-    return;
-  }
-
-  status("adminNotificationStatus","Sending notification...");
-
-  try {
-    const response = await fetch(`${API4}/api/notifications/send`,{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({title,body})
-    });
-
-    const result = await response.json();
-    if (!response.ok || !result.success) {
-      throw new Error(result.error || "Notification sending failed.");
-    }
-
-    status("adminNotificationStatus","Notification sent.");
-    el("notificationTitle").value = "";
-    el("notificationBody").value = "";
-  } catch(error) {
-    status("adminNotificationStatus",error.message);
-  }
-};
-
-// LOAD SETTINGS
-loadShopSettings();
-
-// ADMIN STATE
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
-onAuthStateChanged(auth4,user => {
-  if (user?.uid === ADMIN_UID4) {
-    el("adminDashboard").classList.remove("hidden");
-    loadAdminChats();
-  } else {
-    el("adminDashboard").classList.add("hidden");
-  }
-});
-
-// CUSTOMER NOTIFICATION PERMISSION
-el("enableNotifications").addEventListener("click",async () => {
-  if (!("Notification" in window)) {
-    status("notificationStatus","Notifications are not supported in this browser.");
-    return;
-  }
-
-  const permission = await Notification.requestPermission();
-  status(
-    "notificationStatus",
-    permission === "granted"
-      ? "Permission enabled. Push registration still needs browser support."
-      : "Notification permission was not granted."
-  );
-});
 </script>
 </body>
-  </html>
-  
+</html>
